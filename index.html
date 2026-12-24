@@ -61,10 +61,10 @@ tbody td:not(.ok):not(.no){font-weight:400}tbody td{font-size:11.5px}
 @media(max-width:850px){#det{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:851px){table{table-layout:auto}thead th{width:auto!important;padding:3px 2px;font-size:11.5px}tbody td{font-size:11px;padding:2px 3px;overflow-wrap:normal}
 tbody td span{white-space:normal;overflow:visible;text-overflow:clip}
-tbody td:nth-child(1) span,tbody td:nth-child(4) span,tbody td:nth-child(n+7):nth-child(-n+10) span{white-space:nowrap}
-tbody td:nth-child(5) span,tbody td:nth-child(13) span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-tbody td:nth-child(5) span{max-width:58px;margin:auto}tbody td:nth-child(13) span{max-width:9vw}}
-@media(min-width:851px) and (max-width:1200px){tbody td:nth-child(7) span,tbody td:nth-child(8) span{white-space:normal}}
+tbody td:nth-child(1) span,tbody td:nth-child(4) span,tbody td:nth-child(n+7):nth-child(-n+11) span{white-space:nowrap}
+tbody td:nth-child(5) span,tbody td:nth-child(14) span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody td:nth-child(5) span{max-width:58px;margin:auto}tbody td:nth-child(14) span{max-width:9vw}}
+@media(min-width:851px) and (max-width:1350px){tbody td:nth-child(n+7):nth-child(-n+9) span{white-space:normal}}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d2f63;z-index:11}
 thead th{top:calc(env(safe-area-inset-top,0px) + var(--hh,70px));z-index:5}
@@ -94,16 +94,17 @@ tbody td{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;font-size:12px}
 #by-line{gap:10px}#by-line .card{background:none;border:0;border-radius:0;padding:0;color:#fff;line-height:1.25}#by-line .who{border-left:1px solid #ffffff66;padding-left:10px}
 #by-line b,#by-line .who b{font-size:11px}#by-line span,#by-line .who span{font-size:9px;color:#cfe0ff}
 #by-line{opacity:.65;gap:8px}#by-line b,#by-line .who b{font-size:9.5px;font-weight:600}#by-line span,#by-line .who span{font-size:8px;font-weight:500}#by-line .who{padding-left:8px}
+input.d{width:14ch}
 </style></head><body>
-<header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div class="card who"><span>PREPARED BY</span><b>AHSANUL KABIR (L3T954)</b></div></div></header><div id="cal" hidden></div>
+<header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv"></label></div></div>
 <details><summary>Offices included in this tab</summary><div class="bar" id="offices"></div></details>
 <div class="bar panel">
-<label>Filter <select id="by"><option value="b">Ticket solved time</option><option value="a">Ticket received time</option></select></label>
-<label>From <input id="from" class="d" placeholder="dd/mm/yyyy, time" autocomplete="off"></label>
-<label>To <input id="to" class="d" placeholder="dd/mm/yyyy, time" autocomplete="off"></label>
+<label>Filter <select id="by"><option value="b">Ticket solved time</option><option value="a">Ticket received time</option><option value="as">Engineer assigned time</option></select></label>
+<label>From <input id="from" class="d" placeholder="Select date" readonly autocomplete="off"></label>
+<label>To <input id="to" class="d" placeholder="Select date" readonly autocomplete="off"></label>
 <label>SLA <select id="sla"><option value="">All</option><option>SLA Meet</option><option>SLA Not Meet</option></select></label>
-<button id="clear">Clear filters</button>
+<button id="clear">Clear filters</button><span>Daily time: 8:00–9:00 AM and 8:00–11:00 PM</span>
 <input type="search" id="q" placeholder="Ticket, customer, engineer…">
 <label><input type="checkbox" id="uniq" checked> Hide duplicate tickets</label>
 <button id="dl">Download Excel</button></div>
@@ -116,7 +117,7 @@ tbody td{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;font-size:12px}
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zones={Motijheel:/motij/i,Naraynganj:/naray/i,Barishal:/bari[sz]h?al/i,Sylhet:/sylhet/i};
-const cols=['Date','Zone Name','Office Name','Ticket Number','Customer Code','Customer Name','Ticket Received time','Ticket solved time','Down time','SLA','Support Status','Engr Name','Comments'];
+const cols=['Date','Zone Name','Office Name','Ticket Number','Customer Code','Customer Name','Ticket Received time','Engineer Assigned time','Ticket solved time','Down time','SLA','Support Status','Engr Name','Comments'];
 let data=[],offices=[],pick={},zone='Motijheel',page=0,view=[];
 function time(v){if(v instanceof Date)return v;const s=String(v||'').trim();
  let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\s+(\d+):(\d+)(?::(\d+))?\s*([AP]M)?)?/i);
@@ -138,25 +139,23 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('msg').tex
   const h=rows[0].map(x=>String(x).trim().toLowerCase()),need=['ref no','support office','ticket generate time'].filter(n=>!h.includes(n));
   if(need.length)throw Error('Missing columns: '+need.join(', '));
   data=rows.slice(1).map(r=>{const g=n=>r[h.indexOf(n)]??'';const a=time(g('ticket generate time')),b=time(g('closedate')||g('solved date'));
-   return{a,b,office:String(g('support office')).trim(),area:String(g('area')).split(',')[0].trim(),ref:g('ref no'),code:g('customer id'),name:g('subscriber name'),status:g('support type'),eng:g('engineer name')||g('close by name'),note:g('current status')||g('action taken'),all:rows[0].map((k,i)=>[k,r[i] instanceof Date?full(r[i]):r[i]])}}).filter(x=>x.ref);
+   return{a,b,as:time(g('engineer assign time')),office:String(g('support office')).trim(),area:String(g('area')).split(',')[0].trim(),ref:g('ref no'),code:g('customer id'),name:g('subscriber name'),status:g('support type'),eng:g('engineer name')||g('close by name'),note:g('current status')||g('action taken'),all:rows[0].map((k,i)=>[k,r[i] instanceof Date?full(r[i]):r[i]])}}).filter(x=>x.ref);
   offices=[...new Set(data.map(x=>x.office))].sort();
   for(const z in zones)pick[z]=new Set(offices.filter(o=>zones[z].test(o)));
   reset();$('msg').textContent=`${f.name}: ${data.length} rows`;tabs()
  }catch(err){$('msg').textContent='Could not read the file. '+err.message}};
 function down(x){if(!x.a||!x.b||x.b<x.a)return'';const s=Math.round((x.b-x.a)/1000);return`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
 const sla=x=>!down(x)?'':x.b-x.a<=144e5?'SLA Meet':'SLA Not Meet';
-function limit(d,end){const v=$(d).value.trim();let out=null;
- const m=v.match(/^(\d{1,2}\/\d{1,2}\/\d{4})(?:\s+(\d{1,2}:\d\d(?:\s*[AP]M)?))?$/i);
- if(m)out=time(m[1]+' '+(m[2]||(end?'11:59 PM':'12:00 AM')).replace(/(:\d\d)/,end?'$1:59':'$1:00'));
- $(d).style.borderColor=out||v.length<10?'':'#e0252f';return out}
-const row=x=>[dmy(x.b),zone,x.area,x.ref,x.code,x.name,full(x.a),full(x.b),down(x),sla(x),x.status,x.eng,x.note];
+function period(){let x=time($('from').value),y=time($('to').value);if(!x&&!y)return null;x=x||y;y=y||x;const first=iso(x<y?x:y),last=iso(x<y?y:x);
+ return d=>{const k=iso(d),m=d.getHours()*60+d.getMinutes();return k>=first&&k<=last&&((m>=480&&m<=540)||(m>=1200&&m<=1380))}}
+const row=x=>[dmy(x.b),zone,x.area,x.ref,x.code,x.name,full(x.a),full(x.as),full(x.b),down(x),sla(x),x.status,x.eng,x.note];
 function tabs(){$('tabs').innerHTML=Object.keys(zones).map(z=>`<button data-z="${z}" aria-pressed="${z==zone}">${z} (${new Set(data.filter(x=>pick[z]?.has(x.office)).map(x=>x.ref)).size})</button>`).join('');
  $('offices').innerHTML=offices.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${pick[zone].has(o)?'checked':''}>${esc(o)}</label>`).join('');draw()}
 function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zone+' Zone';
- const q=$('q').value.toLowerCase(),f=limit('from'),t=limit('to',true),k=$('by').value,s=$('sla').value,seen=new Set;
- view=data.filter(x=>{const d=x[k];if(!pick[zone]?.has(x.office)||((f||t)&&!d)||(f&&d<f)||(t&&d>t)||(s&&sla(x)!=s))return false;
+ const q=$('q').value.toLowerCase(),hit=period(),k=$('by').value,s=$('sla').value,seen=new Set;
+ view=data.filter(x=>{const d=x[k];if(!pick[zone]?.has(x.office)||(hit&&!(d&&hit(d)))||(s&&sla(x)!=s))return false;
   if(q&&!row(x).join(' ').toLowerCase().includes(q))return false;
-  if($('uniq').checked){if(seen.has(x.ref))return false;seen.add(x.ref)}return true}).sort((a,b)=>b.b-a.b);
+  if($('uniq').checked){if(seen.has(x.ref))return false;seen.add(x.ref)}return true}).sort((a,b)=>a.b-b.b);
  const pages=Math.max(1,Math.ceil(view.length/100));page=Math.min(Math.max(page,0),pages-1);
  const times=view.filter(x=>down(x)).map(x=>(x.b-x.a)/36e5),avg=times.length?(times.reduce((a,b)=>a+b,0)/times.length).toFixed(2):'0';
  const n=k=>view.filter(x=>x.status==k).length;
@@ -164,7 +163,7 @@ function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d
  const card=(l,v,c='')=>`<div class="kpi">${l}<b class="${c}">${v}</b></div>`;
  $('sum').innerHTML=card(zone+' ticket',view.length)+card('SLA Meet',met,'ok')+card('SLA Not Meet',miss,'no')+card('SLA achievement',pct+'%')+card('Average down time',avg+' hrs')+card('Physical / Phone',n('Physical Support')+' / '+n('Phone Support'))+(met+miss?`<div class="meter" role="img" aria-label="SLA ${pct}%"><i style="width:${pct}%"></i></div>`:'');
  document.querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
- document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="13">${data.length?'No tickets match these filters.':'Upload an Excel file to see the report.'}</td></tr>`;
+ document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="14">${data.length?'No tickets match these filters.':'Upload an Excel file to see the report.'}</td></tr>`;
  $('pg').textContent=`Page ${page+1} / ${pages}`}
 $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;pick[z]??=new Set;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
@@ -176,10 +175,10 @@ function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;$('det').
 document.querySelector('tbody').onclick=show;document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
 $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('dl').textContent='Download Excel',2500)};
  if(!view.length)return say('No data to download');
- try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zone} Zone`],[`Prepared by Ahsanul Kabir (L3T954) | ${dmy(new Date)}`]];
+ try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zone} Zone`],[`Date: ${dmy(new Date)}`]];
   const ws=XLSX.utils.aoa_to_sheet([...top,cols,...view.map(x=>row(x).map(v=>String(v??'').slice(0,32000)))]),last=cols.length-1;
   ws['!merges']=top.map((_,i)=>({s:{r:i,c:0},e:{r:i,c:last}}));
-  ws['!cols']=[11,12,18,21,13,30,22,22,11,13,17,24,60].map(wch=>({wch}));
+  ws['!cols']=[11,12,18,21,13,30,22,22,22,11,13,17,24,60].map(wch=>({wch}));
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:3+view.length,c:last}})};
   const thin={style:'thin',color:{rgb:'9FB0C3'}},border={top:thin,bottom:thin,left:thin,right:thin};
   for(let R=0;R<view.length+4;R++)for(let C=0;C<=last;C++){const c=ws[XLSX.utils.encode_cell({r:R,c:C})];if(!c)continue;
@@ -194,5 +193,16 @@ $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('
  }catch(e){say(e.code=='declined'?'Download cancelled':'Download failed')}};
 
 {const n=new Date;$('day').textContent=n.toLocaleDateString('en-US',{weekday:'long'});$('today').textContent=n.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+let mon,box='from';
+function cal(){const y=mon.getFullYear(),m=mon.getMonth(),x=time($('from').value),z=time($('to').value),lo=iso(x||z),hi=iso(z||x);let g=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<b>${d}</b>`).join('')+'<span></span>'.repeat(new Date(y,m,1).getDay());
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=iso(new Date(y,m,d));g+=`<button type="button" data-d="${d}" aria-pressed="${!!lo&&k>=lo&&k<=hi}">${d}</button>`}
+ $('cal').innerHTML=`<div class="h"><button type="button" data-m="-1" aria-label="Previous month">‹</button><b>${mon.toLocaleString('en-GB',{month:'long',year:'numeric'})}</b><button type="button" data-m="1" aria-label="Next month">›</button></div><p>Select the ${box=='from'?'start':'end'} date.</p><div class="g">${g}</div>`}
+function open(id,el){box=id;const d=time($(id).value)||time($('from').value)||data.reduce((n,o)=>o.b>n?o.b:n,0)||new Date;mon=new Date(d.getFullYear(),d.getMonth(),1);cal();
+ const c=$('cal'),q=el.getBoundingClientRect();c.hidden=false;c.style.left=Math.max(4,Math.min(q.left+scrollX,innerWidth-268))+'px';c.style.top=q.bottom+scrollY+4+'px'}
+for(const id of ['from','to'])$(id).onclick=e=>{e.stopPropagation();open(id,e.target)};
+$('cal').onclick=e=>{e.stopPropagation();const d=e.target.dataset;if(d.m){mon.setMonth(mon.getMonth()+ +d.m);cal()}
+ if(d.d){$(box).value=dmy(new Date(mon.getFullYear(),mon.getMonth(),+d.d));page=0;draw();if(box=='from'&&!$('to').value)open('to',$('to'));else $('cal').hidden=true}};
+document.addEventListener('click',()=>$('cal').hidden=true);document.addEventListener('keydown',e=>{if(e.key=='Escape')$('cal').hidden=true});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')).observe(document.querySelector('header'));
 tabs();
 </script></body></html>
