@@ -202,16 +202,27 @@ tbody td,#report tbody td:nth-child(4) span,#det dd,.li,#ldlg .tk{font-family:Ou
 #report table tbody td,#report table tbody td span{font-size:inherit!important;white-space:nowrap!important;overflow-wrap:normal!important;max-width:none!important}
 #report table tbody td{padding:3px!important}
 #report table tbody td:nth-child(3),#report table tbody td:nth-child(3) span,#report table tbody td:nth-child(6),#report table tbody td:nth-child(6) span,#report table tbody td:nth-child(n+13),#report table tbody td:nth-child(n+13) span{white-space:normal!important}
-}</style></head><body>
+}
+#report .bar.panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 10px}
+#report .panel .fbox{display:grid;grid-template-columns:repeat(5,max-content);gap:6px 14px;align-items:center;padding:6px 12px;border:1px solid var(--line);border-left:3px solid var(--zc);border-radius:8px}
+#report .panel .fbox .grp{display:contents}
+.fbox .grp>b{grid-column:1;color:var(--mute);font-size:11px}
+#report .panel>.grp,#report .panel>label,#report .panel>button,#report .panel>#q{min-height:30px;border-radius:8px}
+#report .panel>label{display:inline-flex;align-items:center;gap:6px}
+#report .panel select,#report .panel input.d{height:30px;border-radius:8px}
+#report .panel>#q{flex:1;min-width:140px;width:auto}
+#report .panel #dl{margin-left:auto}
+@media(max-width:850px){#report .panel .fbox{display:flex;flex-direction:column;align-items:flex-start}#report .panel .fbox .grp{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}}
+</style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label></div></div>
 <details><summary>Offices included in this tab</summary><div class="bar" id="offices"></div></details>
 <div class="bar panel">
-<label>Filter <select id="by"><option value="b">Ticket solved time</option><option value="a">Ticket received time</option><option value="as">Engineer assigned time</option></select></label>
+<span class="fbox"><span class="grp"><b>Filter by</b><label><input type="checkbox" id="fb" class="round" value="b" checked> Ticket solved time</label><label><input type="checkbox" id="fa" class="round" value="a"> Ticket received time</label><label><input type="checkbox" id="fas" class="round" value="as"> Engineer assigned time</label></span><span class="grp"><b>Time slot</b><label><input type="checkbox" id="am" class="round"> 8:00–9:00 AM</label><label><input type="checkbox" id="am2" class="round"> 8:00–10:00 AM</label><label><input type="checkbox" id="pm" class="round"> 8:00–11:00 PM</label><label><input type="checkbox" id="pm2" class="round"> 8:00–11:59 PM</label></span></span>
 <span class="grp"><label>From <input id="from" class="d" placeholder="Select date" readonly autocomplete="off"></label>
 <label>To <input id="to" class="d" placeholder="Select date" readonly autocomplete="off"></label></span>
 <label>Support type <select id="st"><option value="">All</option><option selected>Physical Support</option><option>Phone Support</option></select></label>
-<button id="clear">Clear filters</button><span class="grp"><label><input type="checkbox" id="am" class="round"> 8:00–9:00 AM</label><label><input type="checkbox" id="am2" class="round"> 8:00–10:00 AM</label><label><input type="checkbox" id="pm" class="round"> 8:00–11:00 PM</label><label><input type="checkbox" id="pm2" class="round"> 8:00–11:59 PM</label></span>
+<button id="clear">Clear filters</button>
 
 
 <input type="search" id="q" placeholder="🔍 Search" aria-label="Search tickets"><button id="dl">Download Excel</button></div>
@@ -316,8 +327,8 @@ async function copy(text,el){let ok=true;const host=el.closest('dialog')||docume
  document.querySelectorAll('.tip').forEach(t=>t.remove());const t=document.createElement('div'),r=el.getBoundingClientRect();t.className='tip';t.setAttribute('role','status');t.textContent=ok?'Copied ✓':'Copy failed';
  t.style.left=r.left+r.width/2+'px';t.style.top=r.top-4+'px';host.append(t);setTimeout(()=>t.remove(),1200)}
 function draw(){const zc={All:'#0d2f63',Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zname();
- const hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
- view=data.filter(x=>{const d=x[k];if(!inTab(x)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
+ const hit=period(),ks=['fb','fa','fas'].filter(i=>$(i).checked).map(i=>$(i).value),st=$('st').value,seen=new Set;
+ view=data.filter(x=>{if(!inTab(x)||(hit&&!(ks.length?ks:['b']).some(k=>x[k]&&hit(x[k])))||(st&&x.status!=st))return false;
   const q=$('q').value.trim().toLowerCase();if(q&&!row(x).slice(0,cols.length).join(' ').toLowerCase().includes(q))return false;
   if(seen.has(x.ref))return false;seen.add(x.ref);return true}).sort((a,b)=>a.b-b.b);
  const pages=Math.max(1,Math.ceil(view.length/100));page=Math.min(Math.max(page,0),pages-1);
@@ -333,7 +344,7 @@ $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
 function reset(){['q','from','to'].forEach(i=>$(i).value='');$('st').value='Physical Support';page=0}
 $('clear').onclick=()=>{reset();Object.keys(slots).forEach(i=>$(i).checked=false);draw()};
-['from','to','by','st',...Object.keys(slots)].forEach(i=>$(i).oninput=()=>{page=0;draw()});
+['from','to','fb','fa','fas','st',...Object.keys(slots)].forEach(i=>$(i).oninput=()=>{page=0;draw()});
 $('q').oninput=()=>{page=0;draw()};
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),all=view[tr.dataset.i].all;
@@ -341,6 +352,44 @@ function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const lon
  const d=$('dlg');d.showModal();let size=13;d.style.fontSize=size+'px';while(d.scrollHeight>d.clientHeight&&size>9){size-=.5;d.style.fontSize=size+'px'}d.scrollTop=0}
 document.querySelector('tbody').onclick=e=>{const td=e.target.closest('tr[data-i] td');if(td&&td.cellIndex==3)copy(String(view[td.parentNode.dataset.i].ref),td);else show(e)};document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
 $('ll').onclick=e=>{const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c,b)};
+function addSummary(wb,list,src){
+ const H=[],times=list.map(x=>x.b).filter(Boolean);if(!times.length)return null;
+ const ser=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())/864e5+25569,day=d=>Math.floor(ser(d));
+ const S=wb.Sheets[src];list.forEach((x,i)=>{if(x.b)S['I'+(i+5)]={t:'n',v:ser(x.b),z:'dd/mm/yyyy h:mm:ss AM/PM',s:S['I'+(i+5)]?.s}});
+ const hrs=[...new Set(times.map(d=>d.getHours()))].sort((a,b)=>(a<3)-(b<3)||a-b),all=times.map(day),hi=Math.max(...all),lo=Math.max(Math.min(...all),hi-92),days=[];for(let d=lo;d<=hi;d++)days.push(d);
+ const col=XLSX.utils.encode_col,R=`'${src.replace(/'/g,"''")}'!$I$5:$I$${Math.max(5000,list.length+500)}`,nT=hrs.length+2,first=4,end=first+days.length-1,tr=end+1;
+ const thin={style:'thin',color:{rgb:'9FB0C3'}},st=(fill,fg,b)=>({font:{bold:b,color:{rgb:fg}},fill:fill?{patternType:'solid',fgColor:{rgb:fill}}:undefined,alignment:{horizontal:'center'},border:{top:thin,bottom:thin,left:thin,right:thin}});
+ const ws={},put=(c,r,o)=>ws[col(c)+r]=o;
+ put(0,1,{t:'s',v:'Date & time wise summary (ticket solved time)',s:{font:{bold:true,sz:16,color:{rgb:'0D2F63'}}}});
+ ['Date',...hrs.map(h=>`${h%12||12} ${h<12?'AM':'PM'}`),'Other','Total'].forEach((v,c)=>put(c,3,{t:'s',v,s:st('1554B0','FFFFFF',true)}));
+ const count=(a,b)=>times.filter(d=>{const s=ser(d);return s>=a&&s<b}).length;
+ days.forEach((d,i)=>{const r=first+i,A='$A'+r;put(0,r,{t:'n',v:d,z:'dd/mm/yyyy',s:st('E1E9F5','000000',true)});
+  hrs.forEach((h,j)=>put(j+1,r,{t:'n',v:count(d+h/24-1e-7,d+(h+1)/24-1e-7),f:`COUNTIFS(${R},">="&(${A}+${h}/24-0.0000001),${R},"<"&(${A}+${h+1}/24-0.0000001))`,s:st(null,'000000')}));
+  const tot=count(d,d+1),known=hrs.reduce((n,h)=>n+count(d+h/24-1e-7,d+(h+1)/24-1e-7),0);
+  put(nT-1,r,{t:'n',v:tot-known,f:`${col(nT)}${r}-SUM(B${r}:${col(nT-2)}${r})`,s:st(null,'000000')});
+  put(nT,r,{t:'n',v:tot,f:`COUNTIFS(${R},">="&${A},${R},"<"&(${A}+1))`,s:st('E1E9F5','000000',true)})});
+ put(0,tr,{t:'s',v:'Total',s:st('0D2F63','FFFFFF',true)});
+ for(let c=1;c<=nT;c++){let v=0;for(let r=first;r<=end;r++)v+=ws[col(c)+r].v;put(c,tr,{t:'n',v,f:`SUM(${col(c)}${first}:${col(c)}${end})`,s:st('0D2F63','FFFFFF',true)})}
+ ws['!ref']=`A1:${col(nT)}${tr}`;ws['!cols']=[{wch:13},...Array(nT).fill({wch:7})];
+ XLSX.utils.book_append_sheet(wb,ws,'Summary');
+ return{grid:`B${first}:${col(nT-1)}${end}`,cat:`Summary!$A$${first}:$A$${end}`,val:`Summary!$${col(nT)}$${first}:$${col(nT)}$${end}`,left:nT+2,rows:Math.max(18,days.length+3)}
+}
+function addChart(out,i){
+ const C=XLSX.CFB,z=C.read(new Uint8Array(out),{type:'array'}),enc=s=>new TextEncoder().encode(s),get=p=>C.find(z,p),text=p=>new TextDecoder().decode(new Uint8Array(get(p).content));
+ const set=(p,s)=>{const f=get(p),b=enc(s);f.content=b;f.size=b.length},ns='http://schemas.openxmlformats.org/',rel=(t,to)=>`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${ns}officeDocument/2006/relationships/${t}" Target="${to}"/></Relationships>`;
+ const cf=`<conditionalFormatting sqref="${i.grid}"><cfRule type="colorScale" priority="1"><colorScale><cfvo type="num" val="0"/><cfvo type="percentile" val="90"/><cfvo type="max"/><color rgb="FFFFFFFF"/><color rgb="FFFFD776"/><color rgb="FFE0252F"/></colorScale></cfRule></conditionalFormatting>`;
+ set('/xl/worksheets/sheet2.xml',text('/xl/worksheets/sheet2.xml').replace('</sheetData>','</sheetData>'+cf).replace('</worksheet>',`<drawing xmlns:r="${ns}officeDocument/2006/relationships" r:id="rId1"/></worksheet>`));
+ const add=(p,s)=>C.utils.cfb_add(z,p,enc(s));
+ add('/xl/worksheets/_rels/sheet2.xml.rels',rel('drawing','../drawings/drawing1.xml'));
+ add('/xl/drawings/_rels/drawing1.xml.rels',rel('chart','../charts/chart1.xml'));
+ const pt=(c,r)=>`<xdr:col>${c}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${r}</xdr:row><xdr:rowOff>0</xdr:rowOff>`;
+ add('/xl/drawings/drawing1.xml',`<?xml version="1.0" encoding="UTF-8"?><xdr:wsDr xmlns:xdr="${ns}drawingml/2006/spreadsheetDrawing" xmlns:a="${ns}drawingml/2006/main"><xdr:twoCellAnchor><xdr:from>${pt(i.left,2)}</xdr:from><xdr:to>${pt(i.left+10,2+i.rows)}</xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Chart 1"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="${ns}drawingml/2006/chart"><c:chart xmlns:c="${ns}drawingml/2006/chart" xmlns:r="${ns}officeDocument/2006/relationships" r:id="rId1"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>`);
+ add('/xl/charts/chart1.xml',`<?xml version="1.0" encoding="UTF-8"?><c:chartSpace xmlns:c="${ns}drawingml/2006/chart" xmlns:a="${ns}drawingml/2006/main"><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:p><a:r><a:t>Date wise solved ticket</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="bar"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/><c:spPr><a:solidFill><a:srgbClr val="1554B0"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/><c:dLbls><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls><c:cat><c:numRef><c:f>${i.cat}</c:f></c:numRef></c:cat><c:val><c:numRef><c:f>${i.val}</c:f></c:numRef></c:val></c:ser><c:gapWidth val="50"/><c:axId val="1"/><c:axId val="2"/></c:barChart><c:dateAx><c:axId val="1"/><c:scaling><c:orientation val="maxMin"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="dd/mm" sourceLinked="0"/><c:tickLblPos val="nextTo"/><c:crossAx val="2"/><c:auto val="0"/><c:lblOffset val="100"/><c:baseTimeUnit val="days"/></c:dateAx><c:valAx><c:axId val="2"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="t"/><c:crossAx val="1"/></c:valAx></c:plotArea><c:plotVisOnly val="1"/></c:chart></c:chartSpace>`);
+ const o='application/vnd.openxmlformats-officedocument.';
+ set('/[Content_Types].xml',text('/[Content_Types].xml').replace('</Types>',`<Override PartName="/xl/drawings/drawing1.xml" ContentType="${o}drawing+xml"/><Override PartName="/xl/charts/chart1.xml" ContentType="${o}drawingml.chart+xml"/></Types>`));
+ C.utils.cfb_del(z,'/\u0001Sh33tJ5');
+ return new Uint8Array(C.write(z,{fileType:'zip',type:'array'}))
+}
 $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('dl').textContent='Download Excel',2500)};
  if(!view.length)return say('No data to download');
  try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zname()}`],[`Date: ${dmy(new Date)}`]];
@@ -354,9 +403,9 @@ $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('
    else if(R==3)c.s={font:{bold:true},fill:{fgColor:{rgb:'A9C4F2'}},alignment:{horizontal:'center',vertical:'center'},border:{top:bold,bottom:bold,left:bold,right:bold}};
    else c.s={font:c.v=='SLA Meet'?{bold:true,color:{rgb:'0B7A31'}}:c.v=='SLA Not Meet'?{bold:true,color:{rgb:'C95A00'}}:C==5&&view[R-4].olt?{bold:true}:C==9||C==10?{bold:true,color:{rgb:'00247D'}}:{},alignment:{horizontal:C==last?'left':'center',vertical:'center'},border}}
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,zone=='All'?'All Zone':zone);
-  const name=`Link3_${zname().replace(' ','_')}_Report_${iso(new Date)}.xlsx`,out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+  const name=`Link3_${zname().replace(' ','_')}_Report_${iso(new Date)}.xlsx`,info=addSummary(wb,view,wb.SheetNames[0]);let out=XLSX.write(wb,{type:'array',bookType:'xlsx'});if(info)out=addChart(out,info);
   const dl=await window.claude?.use('downloads');
-  if(dl)await dl.save({filename:name,data:out});else XLSX.writeFile(wb,name);
+  if(dl)await dl.save({filename:name,data:out});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
   say('Downloaded')
  }catch(e){say(e.code=='declined'?'Download cancelled':'Download failed')}};
 
