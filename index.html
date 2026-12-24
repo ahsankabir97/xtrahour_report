@@ -142,6 +142,12 @@ tbody td:nth-child(10),tbody td:nth-child(11){color:#00247d!important;font-weigh
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #det dt{color:#7fb0ff}}:root[data-theme=dark] #det dt{color:#7fb0ff}
 @media(max-width:850px){#det{grid-template-columns:repeat(2,minmax(0,1fr))}}
 button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #0005}button:active,.up:active{box-shadow:0 1px 3px #0005;transform:translateY(1px)}
+#tsum{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--zc);border-radius:10px;padding:6px 10px;margin:0 0 12px;box-shadow:0 2px 8px #0001}
+#tsum>summary{font-size:13px;font-weight:800}#tsum h3{font-size:13px;margin:12px 0 4px}
+.sc{overflow-x:auto}.hm{display:grid;gap:2px;min-width:max-content;text-align:center;font:600 12px/1.6 'Source Sans 3',Arial,sans-serif}
+.hm span{padding:1px 4px;border-radius:3px;border:1px solid var(--line)}.hm b{padding:1px 4px;border-radius:3px;background:color-mix(in srgb,var(--zc) 22%,var(--card))}
+.ch{display:flex;align-items:flex-end;gap:4px;min-width:max-content}.ch div{flex:1;min-width:36px;text-align:center;font-size:10px;font-weight:600}
+.ch i{display:block;background:var(--zc);border-radius:4px 4px 0 0;margin:1px auto 2px;width:70%;max-width:42px}.ch.t i{background:#e8740c}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
@@ -156,6 +162,7 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 <label><input type="checkbox" id="uniq" checked> Hide duplicate tickets</label>
 <button id="dl">Download Excel</button></div>
 <div id="sum" class="bar"></div>
+<details id="tsum" open><summary>Date &amp; time wise summary (ticket solved time)</summary><div id="tbody_sum"></div></details>
 <div class="wrap"><table><thead></thead><tbody></tbody></table></div>
 <div class="bar"><button id="prev">Previous</button><span id="pg" class="m"></span><button id="next">Next</button></div>
 </main>
@@ -205,6 +212,15 @@ function period(){let x=time($('from').value),y=time($('to').value);const am=$('
 const row=x=>[dmy(x.b),zone,x.office.replace(/\s*(support\s*)?office\b.*$/i,'')||x.office,x.ref,x.code,x.name,full(x.a),full(x.as)||x.asRaw||'Not Assigned',full(x.b),down(x),down({a:x.as,b:x.b}),sla(x),x.status,x.eng,x.note];
 function tabs(){$('tabs').innerHTML=Object.keys(zones).map(z=>`<button data-z="${z}" aria-pressed="${z==zone}">${z} (${new Set(data.filter(x=>pick[z]?.has(x.office)).map(x=>x.ref)).size})</button>`).join('');
  $('offices').innerHTML=offices.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${pick[zone].has(o)?'checked':''}>${esc(o)}</label>`).join('');draw()}
+function summary(){const v=view.filter(x=>x.b),box=$('tbody_sum');if(!v.length){box.innerHTML='<p class="m">No solved tickets to summarize.</p>';return}
+ const hr=h=>`${h%12||12} ${h<12?'AM':'PM'}`,add=(m,k)=>m.set(k,(m.get(k)||0)+1),byD=new Map,byH=new Map,cell=new Map;
+ for(const x of v){const d=iso(x.b),h=x.b.getHours();add(byD,d);add(byH,h);add(cell,d+'|'+h)}
+ const days=[...byD.keys()].sort(),hours=[...byH.keys()].sort((a,b)=>(a<3)-(b<3)||a-b),top=Math.max(...cell.values()),nice=k=>k.split('-').reverse().join('/');
+ const bars=(keys,map,label,cls)=>{const mx=Math.max(...map.values());return`<div class="sc"><div class="ch ${cls}">`+keys.map(k=>`<div>${map.get(k)}<i style="height:${Math.round(map.get(k)/mx*110)}px"></i>${label(k)}</div>`).join('')+'</div></div>'};
+ let g='<b>Date</b>'+hours.map(h=>`<b>${hr(h)}</b>`).join('')+'<b>Total</b>';
+ for(const d of days)g+=`<b>${nice(d)}</b>`+hours.map(h=>{const n=cell.get(d+'|'+h)||0;return`<span style="background:rgba(245,158,11,${(n/top*.75).toFixed(2)})">${n||'-'}</span>`}).join('')+`<b>${byD.get(d)}</b>`;
+ g+='<b>Total</b>'+hours.map(h=>`<b>${byH.get(h)}</b>`).join('')+`<b>${v.length}</b>`;
+ box.innerHTML=`<h3>Date and hour table</h3><div class="sc"><div class="hm" style="grid-template-columns:90px repeat(${hours.length},minmax(42px,1fr)) 52px">${g}</div></div><h3>Date wise graph</h3>${bars(days,byD,k=>nice(k).slice(0,5),'')}<h3>Time wise graph</h3>${bars(hours,byH,hr,'t')}`}
 function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zone+' Zone';
  const q=$('q').value.toLowerCase(),hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
  view=data.filter(x=>{const d=x[k];if(!pick[zone]?.has(x.office)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
@@ -218,7 +234,7 @@ function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d
  $('sum').innerHTML=card(zone+' ticket',view.length)+card('SLA Meet',met,'ok')+card('SLA Not Meet',miss,'no')+card('SLA achievement',pct+'%')+card('Average down time',avg+' hrs')+card('Physical / Phone',n('Physical Support')+' / '+n('Phone Support'))+(met+miss?`<div class="meter" role="img" aria-label="SLA ${pct}%"><i style="width:${pct}%"></i></div>`:'');
  document.querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
  document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).slice(0,cols.length).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="14">${data.length?'No tickets match these filters.':'Upload an Excel file to see the report.'}</td></tr>`;
- $('pg').textContent=`Page ${page+1} / ${pages}`}
+ $('pg').textContent=`Page ${page+1} / ${pages}`;summary()}
 $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;pick[z]??=new Set;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
 function reset(){['from','to','q'].forEach(i=>$(i).value='');$('st').value='';page=0}
