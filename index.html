@@ -142,12 +142,27 @@ tbody td:nth-child(10),tbody td:nth-child(11){color:#00247d!important;font-weigh
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #det dt{color:#7fb0ff}}:root[data-theme=dark] #det dt{color:#7fb0ff}
 @media(max-width:850px){#det{grid-template-columns:repeat(2,minmax(0,1fr))}}
 button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #0005}button:active,.up:active{box-shadow:0 1px 3px #0005;transform:translateY(1px)}
-#tsum{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--zc);border-radius:10px;padding:6px 10px;margin:0 0 12px;box-shadow:0 2px 8px #0001}
-#tsum>summary{font-size:13px;font-weight:800}#tsum h3{font-size:13px;margin:12px 0 4px}
-.sc{overflow-x:auto}.hm{display:grid;gap:2px;min-width:max-content;text-align:center;font:600 12px/1.6 'Source Sans 3',Arial,sans-serif}
-.hm span{padding:1px 4px;border-radius:3px;border:1px solid var(--line)}.hm b{padding:1px 4px;border-radius:3px;background:color-mix(in srgb,var(--zc) 22%,var(--card))}
-.ch{display:flex;align-items:flex-end;gap:4px;min-width:max-content}.ch div{flex:1;min-width:36px;text-align:center;font-size:10px;font-weight:600}
-.ch i{display:block;background:var(--zc);border-radius:4px 4px 0 0;margin:1px auto 2px;width:70%;max-width:42px}.ch.t i{background:#e8740c}
+#tsum{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;box-shadow:0 6px 18px #0b25501f;overflow:hidden}
+#tsum>summary{font-size:14px;font-weight:800;padding:9px 16px;color:#fff;background:linear-gradient(100deg,#081f45,var(--zc))}
+#tbody_sum{padding:10px 16px 16px}#tsum h3{font-size:13px;margin:4px 0 8px}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:30px;background:color-mix(in srgb,var(--zc) 12%,var(--card))}
+#tsum .seg button{border:0;border-radius:30px;padding:5px 22px;font-weight:800;box-shadow:none;background:transparent}
+#tsum .seg button[aria-pressed=true]{background:var(--zc);color:#fff;box-shadow:0 2px 6px #0004}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:4px 14px;border-radius:30px;border:1px solid color-mix(in srgb,var(--zc) 35%,var(--card));font-size:11px;font-weight:600}.chips b{font-size:13px;margin-left:6px;color:var(--zc)}
+.sc{overflow-x:auto}.hm{display:grid;justify-content:center;gap:4px;width:max-content;min-width:min(100%,760px);max-width:100%;margin:auto;text-align:center;font:700 13px/2 'Source Sans 3',Arial,sans-serif}
+.hm>*{border-radius:7px;padding:1px 6px}.hm b{background:color-mix(in srgb,var(--zc) 13%,var(--card));font-weight:800}
+.hm .h{background:var(--zc);color:#fff}.hm .t{background:#0d2f63;color:#fff}
+.hm span{background:color-mix(in srgb,var(--zc) 4%,var(--card))}.hm .e{color:var(--mute);opacity:.45}
+.hm .l1{background:#ffefc7;color:#3b2600}.hm .l2{background:#ffd776;color:#3b2600}.hm .l3{background:#ff9f2e;color:#2b1500}.hm .l4{background:#e0252f;color:#fff}
+.key{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:10px;font-size:11px;color:var(--mute)}.key i{width:22px;height:11px;border-radius:4px}
+.ch{display:flex;align-items:flex-end;gap:6px;min-width:max-content;padding-top:6px}.ch div{flex:1;min-width:38px;text-align:center;font-size:11px;font-weight:800}
+.ch i{display:block;background:linear-gradient(var(--zc),color-mix(in srgb,var(--zc) 45%,var(--card)));border-radius:8px 8px 2px 2px;margin:3px auto 5px;width:68%;max-width:46px}.ch .mx i{background:linear-gradient(#e0252f,#ff9f2e)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips b{color:var(--ink)}}:root[data-theme=dark] .chips b{color:var(--ink)}
+.pie{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px}.do{width:170px;height:170px;border-radius:50%;display:grid;place-items:center}
+.do span{width:112px;height:112px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;font-weight:600}.do b{font-size:22px}
+.lg p{margin:6px 0;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+@media(min-width:1100px){.panel .grp{flex-wrap:nowrap;flex:none;padding:3px 6px;gap:8px}.bar.panel{flex-wrap:wrap}#report #dl{margin-left:auto}}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
@@ -157,12 +172,12 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 <span class="grp"><label>From <input id="from" class="d" placeholder="Select date" readonly autocomplete="off"></label>
 <label>To <input id="to" class="d" placeholder="Select date" readonly autocomplete="off"></label></span>
 <label>Support type <select id="st"><option value="" selected>All</option><option>Physical Support</option><option>Phone Support</option></select></label>
-<button id="clear">Clear filters</button><span class="grp"><label><input type="checkbox" id="am" class="round" checked> 8:00–9:00 AM</label><label><input type="checkbox" id="pm" class="round" checked> 8:00–11:00 PM</label></span>
-<input type="search" id="q" placeholder="Ticket, customer, engineer…">
+<button id="clear">Clear filters</button><span class="grp"><label><input type="checkbox" id="am" class="round"> 8:00–9:00 AM</label><label><input type="checkbox" id="am2" class="round"> 8:00–10:00 AM</label><label><input type="checkbox" id="pm" class="round"> 8:00–11:00 PM</label><label><input type="checkbox" id="pm2" class="round"> 8:00–11:59 PM</label></span>
+
 <label><input type="checkbox" id="uniq" checked> Hide duplicate tickets</label>
 <button id="dl">Download Excel</button></div>
 <div id="sum" class="bar"></div>
-<details id="tsum" open><summary>Date &amp; time wise summary (ticket solved time)</summary><div id="tbody_sum"></div></details>
+<details id="tsum"><summary>Date &amp; time wise summary (ticket solved time)</summary><div id="tbody_sum"></div></details>
 <div class="wrap"><table><thead></thead><tbody></tbody></table></div>
 <div class="bar"><button id="prev">Previous</button><span id="pg" class="m"></span><button id="next">Next</button></div>
 </main>
@@ -207,8 +222,9 @@ async function load(e,add){const files=[...e.target.files];e.target.value='';if(
 $('file').onchange=e=>load(e,false);
 function down(x){if(!x.a||!x.b||x.b<x.a)return'';const s=Math.round((x.b-x.a)/1000);return`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
 const sla=x=>!down(x)?'':x.b-x.a<=144e5?'SLA Meet':'SLA Not Meet';
-function period(){let x=time($('from').value),y=time($('to').value);const am=$('am').checked,pm=$('pm').checked;if(!x&&!y&&am==pm)return null;x=x||y;y=y||x;const first=x&&iso(x<y?x:y),last=x&&iso(x<y?y:x);
- return d=>{const k=iso(d),m=d.getHours()*60+d.getMinutes();return(!x||(k>=first&&k<=last))&&((!am&&!pm)||(am&&m>=480&&m<=540)||(pm&&m>=1200&&m<=1380))}}
+const slots={am:[480,540],am2:[480,600],pm:[1200,1380],pm2:[1200,1439]};
+function period(){let x=time($('from').value),y=time($('to').value);const on=Object.keys(slots).filter(i=>$(i).checked).map(i=>slots[i]);if(!x&&!y&&!on.length)return null;x=x||y;y=y||x;const first=x&&iso(x<y?x:y),last=x&&iso(x<y?y:x);
+ return d=>{const k=iso(d),m=d.getHours()*60+d.getMinutes();return(!x||(k>=first&&k<=last))&&(!on.length||on.some(([a,b])=>m>=a&&m<=b))}}
 const row=x=>[dmy(x.b),zone,x.office.replace(/\s*(support\s*)?office\b.*$/i,'')||x.office,x.ref,x.code,x.name,full(x.a),full(x.as)||x.asRaw||'Not Assigned',full(x.b),down(x),down({a:x.as,b:x.b}),sla(x),x.status,x.eng,x.note];
 function tabs(){$('tabs').innerHTML=Object.keys(zones).map(z=>`<button data-z="${z}" aria-pressed="${z==zone}">${z} (${new Set(data.filter(x=>pick[z]?.has(x.office)).map(x=>x.ref)).size})</button>`).join('');
  $('offices').innerHTML=offices.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${pick[zone].has(o)?'checked':''}>${esc(o)}</label>`).join('');draw()}
@@ -216,15 +232,21 @@ function summary(){const v=view.filter(x=>x.b),box=$('tbody_sum');if(!v.length){
  const hr=h=>`${h%12||12} ${h<12?'AM':'PM'}`,add=(m,k)=>m.set(k,(m.get(k)||0)+1),byD=new Map,byH=new Map,cell=new Map;
  for(const x of v){const d=iso(x.b),h=x.b.getHours();add(byD,d);add(byH,h);add(cell,d+'|'+h)}
  const days=[...byD.keys()].sort(),hours=[...byH.keys()].sort((a,b)=>(a<3)-(b<3)||a-b),top=Math.max(...cell.values()),nice=k=>k.split('-').reverse().join('/');
- const bars=(keys,map,label,cls)=>{const mx=Math.max(...map.values());return`<div class="sc"><div class="ch ${cls}">`+keys.map(k=>`<div>${map.get(k)}<i style="height:${Math.round(map.get(k)/mx*110)}px"></i>${label(k)}</div>`).join('')+'</div></div>'};
- let g='<b>Date</b>'+hours.map(h=>`<b>${hr(h)}</b>`).join('')+'<b>Total</b>';
- for(const d of days)g+=`<b>${nice(d)}</b>`+hours.map(h=>{const n=cell.get(d+'|'+h)||0;return`<span style="background:rgba(245,158,11,${(n/top*.75).toFixed(2)})">${n||'-'}</span>`}).join('')+`<b>${byD.get(d)}</b>`;
- g+='<b>Total</b>'+hours.map(h=>`<b>${byH.get(h)}</b>`).join('')+`<b>${v.length}</b>`;
- box.innerHTML=`<h3>Date and hour table</h3><div class="sc"><div class="hm" style="grid-template-columns:90px repeat(${hours.length},minmax(42px,1fr)) 52px">${g}</div></div><h3>Date wise graph</h3>${bars(days,byD,k=>nice(k).slice(0,5),'')}<h3>Time wise graph</h3>${bars(hours,byH,hr,'t')}`}
+ const nHr=`repeat(${hours.length},minmax(58px,100px))`,maxD=Math.max(...byD.values()),bestD=days.find(d=>byD.get(d)==maxD),bestH=hours.reduce((a,h)=>byH.get(h)>byH.get(a)?h:a);
+ const bars=`<div class="sc"><div class="ch">`+days.map(d=>`<div class="${byD.get(d)==maxD?'mx':''}">${byD.get(d)}<i style="height:${Math.round(byD.get(d)/maxD*140)}px"></i>${nice(d).slice(0,5)}</div>`).join('')+'</div></div>';
+ let g='<b class="h">Date</b>'+hours.map(h=>`<b class="h">${hr(h)}</b>`).join('')+'<b class="t">Total</b>';
+ for(const d of days)g+=`<b>${nice(d)}</b>`+hours.map(h=>{const n=cell.get(d+'|'+h)||0;return`<span class="${n?'l'+Math.ceil(n/top*4):'e'}">${n||'·'}</span>`}).join('')+`<b>${byD.get(d)}</b>`;
+ g+='<b class="t">Total</b>'+hours.map(h=>`<b class="t">${byH.get(h)}</b>`).join('')+`<b class="t">${v.length}</b>`;
+ const met=v.filter(x=>sla(x)=='SLA Meet').length,miss=v.filter(x=>sla(x)=='SLA Not Meet').length,all=met+miss,pc=n=>all?(n*100/all).toFixed(1):'0';
+ const donut=`<h3>SLA chart</h3><div class="pie"><div class="do" role="img" aria-label="SLA Meet ${pc(met)}%" style="background:conic-gradient(#12853a 0 ${pc(met)}%,#e8740c 0 100%)"><span><b>${pc(met)}%</b>SLA Meet</span></div><div class="lg"><p><i style="background:#12853a"></i>SLA Meet: <b>${met}</b> (${pc(met)}%)</p><p><i style="background:#e8740c"></i>SLA Not Meet: <b>${miss}</b> (${pc(miss)}%)</p></div></div>`;
+ const tab=(k,l)=>`<button type="button" data-t="${k}" aria-pressed="${sumTab==k}">${l}</button>`,chip=(l,x)=>`<span>${l}<b>${x}</b></span>`;
+ const key='<div class="key">Less'+['#ffefc7','#ffd776','#ff9f2e','#e0252f'].map(c=>`<i style="background:${c}"></i>`).join('')+'More</div>';
+ box.innerHTML=`<div class="shead"><div class="seg">${tab('table','Table')}${tab('graph','Graph')}</div><div class="chips">${chip('Total solved',v.length)}${chip('Busiest date',nice(bestD)+' ('+maxD+')')}${chip('Busiest time',hr(bestH)+' ('+byH.get(bestH)+')')}</div></div>`+(sumTab=='table'?`<div class="sc"><div class="hm" style="grid-template-columns:100px ${nHr} 64px">${g}</div></div>${key}`:`<h3>Date wise solved ticket</h3>${bars}${all?donut:''}`)}
+let sumTab='table';
+$('tbody_sum').onclick=e=>{const t=e.target.dataset.t;if(t){sumTab=t;summary()}};
 function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zone+' Zone';
- const q=$('q').value.toLowerCase(),hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
+ const hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
  view=data.filter(x=>{const d=x[k];if(!pick[zone]?.has(x.office)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
-  if(q&&!row(x).join(' ').toLowerCase().includes(q))return false;
   if($('uniq').checked){if(seen.has(x.ref))return false;seen.add(x.ref)}return true}).sort((a,b)=>a.b-b.b);
  const pages=Math.max(1,Math.ceil(view.length/100));page=Math.min(Math.max(page,0),pages-1);
  const times=view.filter(x=>down(x)).map(x=>(x.b-x.a)/36e5),avg=times.length?(times.reduce((a,b)=>a+b,0)/times.length).toFixed(2):'0';
@@ -237,9 +259,9 @@ function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d
  $('pg').textContent=`Page ${page+1} / ${pages}`;summary()}
 $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;pick[z]??=new Set;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
-function reset(){['from','to','q'].forEach(i=>$(i).value='');$('st').value='';page=0}
-$('clear').onclick=()=>{reset();$('am').checked=$('pm').checked=true;draw()};
-['from','to','by','st','q','uniq','am','pm'].forEach(i=>$(i).oninput=()=>{page=0;draw()});
+function reset(){['from','to'].forEach(i=>$(i).value='');$('st').value='';page=0}
+$('clear').onclick=()=>{reset();Object.keys(slots).forEach(i=>$(i).checked=false);draw()};
+['from','to','by','st','uniq',...Object.keys(slots)].forEach(i=>$(i).oninput=()=>{page=0;draw()});
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),all=view[tr.dataset.i].all;
  $('det').innerHTML=[...all.filter(f=>!long(f)),...all.filter(long)].map(f=>`<div class="f ${long(f)?'w':''}"><dt>${esc(f[0])}</dt><dd>${esc(f[1])||'-'}</dd></div>`).join('');
