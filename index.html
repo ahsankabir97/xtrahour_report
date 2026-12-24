@@ -4,7 +4,7 @@
 <title>Zone Complaint Report</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2314468f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23061735%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M32%2032L14%2018M32%2032l19-13M32%2032L17%2050M32%2032l17%2016%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20fill%3D%27%2338d5ff%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2718%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2719%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2750%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2748%27%20r%3D%277%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2710%27%20fill%3D%27%23e0252f%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27/%3E%3C/svg%3E">
 <meta name="claude:search" content="A complaint ticket report viewer. Upload an Excel report, switch between zone tabs, filter by date or text, and see ticket details with down time in a table.">
-<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#5d6b7a;--line:#c5d0dc;--head:#a9c4f2;--acc:#1554b0;--on:#fff}
@@ -164,12 +164,17 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 .lg p{margin:6px 0;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
 @media(min-width:1100px){.panel .grp{flex-wrap:nowrap;flex:none;padding:3px 6px;gap:8px}.bar.panel{flex-wrap:wrap}#report #dl{margin-left:auto}}
 .hm [data-d]{cursor:pointer}.hm [data-d]:hover,.hm [data-d]:focus-visible{outline:2px solid var(--zc);outline-offset:1px}
-#report tbody td:nth-child(4){cursor:copy;text-decoration:underline dotted}
+#report tbody td:nth-child(4){cursor:default;text-decoration:none;font-weight:800!important}
 #ldlg{width:min(900px,96vw);max-height:85vh;background:var(--card);color:var(--ink);border:2px solid var(--zc);border-radius:12px;padding:0 12px 12px}#ldlg::backdrop{background:#0006}
 #ldlg form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;background:var(--card);border-bottom:2px solid var(--zc);font-size:14px}
-.li{display:grid;grid-template-columns:150px 1.4fr 140px 90px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-#ldlg .tk{cursor:copy;font-weight:800;box-shadow:none}
+.li{display:grid;grid-template-columns:170px 1.4fr 140px 90px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#ldlg .tk{cursor:default;font-weight:800;box-shadow:none}
 @media(max-width:700px){.li{grid-template-columns:1fr 1fr}}
+#report tbody td:nth-child(4){white-space:nowrap}#report tbody td:nth-child(4) span{display:inline;font-weight:800;color:#000;font-size:12.5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report tbody td:nth-child(4) span{color:#fff}}:root[data-theme=dark] #report tbody td:nth-child(4) span{color:#fff}
+.tip{position:fixed;transform:translate(-50%,-100%);background:#12853a;color:#fff;font-weight:800;font-size:11px;padding:3px 10px;border-radius:6px;pointer-events:none;z-index:50;white-space:nowrap}
+#report tbody td:nth-child(4) span,#ldlg .tk{font-weight:800!important;color:#0d47c9!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report tbody td:nth-child(4) span,:root:not([data-theme=light]) #ldlg .tk{color:#8ab8ff!important}}:root[data-theme=dark] #report tbody td:nth-child(4) span,:root[data-theme=dark] #ldlg .tk{color:#8ab8ff!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
@@ -214,7 +219,7 @@ async function read(f){const buf=await f.arrayBuffer(),start=new TextDecoder().d
   const h=rows[0].map(x=>String(x).trim().toLowerCase()),need=['ref no','support office','ticket generate time'].filter(n=>!h.includes(n));
   if(need.length)throw Error('Missing columns: '+need.join(', '));
   return rows.slice(1).map(r=>{const g=n=>r[h.indexOf(n)]??'';const a=time(g('ticket generate time')),b=time(g('closedate')||g('solved date'));
-   return{a,b,as:time(g('engineer assign time')),asRaw:String(g('engineer assign time')).trim(),office:String(g('support office')).trim(),area:String(g('area')).split(',')[0].trim(),ref:g('ref no'),code:g('customer id'),name:g('subscriber name'),status:g('support type'),eng:g('engineer name')||g('close by name'),note:g('current status')||g('action taken'),all:rows[0].map((k,i)=>[k,r[i] instanceof Date?full(r[i]):r[i]])}}).filter(x=>x.ref);
+   return{a,b,as:time(g('engineer assign time')),asRaw:String(g('engineer assign time')).trim(),office:String(g('support office')).trim(),area:String(g('area')).split(',')[0].trim(),ref:g('ref no'),code:g('customer id'),name:g('subscriber name'),status:g('support type'),eng:g('close by name'),note:g('current status')||g('action taken'),all:rows[0].map((k,i)=>[k,r[i] instanceof Date?full(r[i]):r[i]])}}).filter(x=>x.ref);
   }
 let loaded=[];
 async function load(e,add){const files=[...e.target.files];e.target.value='';if(!files.length)return;$('msg').textContent='Reading file… large files take a moment.';
@@ -258,9 +263,10 @@ function list(d,h){const v=view.filter(x=>x.b&&(!d||iso(x.b)==d)&&(h===''||x.b.g
  $('lt').textContent=[d&&d.split('-').reverse().join('/'),h!==''&&`${h%12||12} ${h<12?'AM':'PM'}`].filter(Boolean).join(', ')||'All dates';$('lt').textContent+=` : ${v.length} ticket${v.length>1?'s':''}`;
  $('ll').innerHTML=v.map(x=>`<div class="li"><button type="button" class="tk" data-c="${esc(x.ref)}" title="Click to copy">${esc(x.ref)}</button><span>${esc(x.name)}</span><span>${full(x.b).replace(/(\d+:\d\d):\d\d/,'$1')}</span><span class="${sla(x)=='SLA Meet'?'ok':'no'}">${sla(x)}</span><span>${esc(x.eng)}</span></div>`).join('');
  $('ldlg').showModal();$('ldlg').scrollTop=0}
-async function copy(text,el){const old=el.textContent;if(el.dataset.busy)return;el.dataset.busy=1;let ok=true;
- try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;(el.closest('dialog')||document.body).append(a);a.select();ok=document.execCommand('copy');a.remove()}
- el.textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>{el.textContent=old;delete el.dataset.busy},1200)}
+async function copy(text,el){let ok=true;const host=el.closest('dialog')||document.body;
+ try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;host.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ document.querySelectorAll('.tip').forEach(t=>t.remove());const t=document.createElement('div'),r=el.getBoundingClientRect();t.className='tip';t.setAttribute('role','status');t.textContent=ok?'Copied ✓':'Copy failed';
+ t.style.left=r.left+r.width/2+'px';t.style.top=r.top-4+'px';host.append(t);setTimeout(()=>t.remove(),1200)}
 function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zone+' Zone';
  const hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
  view=data.filter(x=>{const d=x[k];if(!pick[zone]?.has(x.office)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
@@ -283,8 +289,8 @@ $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),all=view[tr.dataset.i].all;
  $('det').innerHTML=[...all.filter(f=>!long(f)),...all.filter(long)].map(f=>`<div class="f ${long(f)?'w':''}"><dt>${esc(f[0])}</dt><dd>${esc(f[1])||'-'}</dd></div>`).join('');
  const d=$('dlg');d.showModal();let size=13;d.style.fontSize=size+'px';while(d.scrollHeight>d.clientHeight&&size>9){size-=.5;d.style.fontSize=size+'px'}d.scrollTop=0}
-document.querySelector('tbody').onclick=e=>{const td=e.target.closest('tr[data-i] td');if(td&&td.cellIndex==3)copy(String(view[td.parentNode.dataset.i].ref),td.firstChild);else show(e)};document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
-$('ll').onclick=e=>{const c=e.target.dataset.c;if(c)copy(c,e.target)};
+document.querySelector('tbody').onclick=e=>{const td=e.target.closest('tr[data-i] td');if(td&&td.cellIndex==3)copy(String(view[td.parentNode.dataset.i].ref),td);else show(e)};document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
+$('ll').onclick=e=>{const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c,b)};
 $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('dl').textContent='Download Excel',2500)};
  if(!view.length)return say('No data to download');
  try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zone} Zone`],[`Date: ${dmy(new Date)}`]];
