@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#5d6b7a;--line:#c5d0dc;--head:#a9c4f2;--acc:#1554b0;--on:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101720;--card:#18222e;--ink:#e6edf5;--mute:#9aabbd;--line:#334252;--head:#274674;--acc:#7fb0ff;--on:#08121f}}
@@ -191,7 +192,17 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 .hb em:nth-last-child(-n+3){background:#0d2f63}.hb div{height:14px}.sc{padding-bottom:0}
 @media(min-width:1100px){.bar.panel{flex-wrap:nowrap;align-items:center}#report .panel #dl{margin-left:auto;flex:none}}
 #report tbody tr,#report tbody tr:hover,#report tbody tr:focus,#report tbody tr:focus-visible{outline:none}#report tbody tr:focus-visible{background:#ffedaa66}
-tbody tr td.pon,tbody tr td.pon span{font-weight:800!important}</style></head><body>
+tbody tr td.pon,tbody tr td.pon span{font-weight:800!important}label:has(#am),label:has(#am2){color:#e86a00!important}#q{width:170px;padding:5px 10px}
+tbody td,#report tbody td:nth-child(4) span,#det dd,.li,#ldlg .tk{font-family:Outfit,'Segoe UI',Arial,sans-serif}
+@media(min-width:851px){#report table{table-layout:auto;width:100%;max-width:100%}#report tbody td,#report tbody td span,#report thead th{white-space:normal!important;overflow-wrap:anywhere;min-width:0!important;padding-left:2px;padding-right:2px}}
+.sc{overflow-x:hidden}.hm,.ch{min-width:0!important;max-width:100%}.ch{gap:2px}.ch div{min-width:0}
+@media(min-width:851px){
+#report table{table-layout:auto;width:100%;font-size:clamp(8px,.82vw,13px)}
+#report table thead th{font-size:inherit;padding:3px 2px;white-space:normal!important;overflow-wrap:normal}
+#report table tbody td,#report table tbody td span{font-size:inherit!important;white-space:nowrap!important;overflow-wrap:normal!important;max-width:none!important}
+#report table tbody td{padding:3px!important}
+#report table tbody td:nth-child(3),#report table tbody td:nth-child(3) span,#report table tbody td:nth-child(6),#report table tbody td:nth-child(6) span,#report table tbody td:nth-child(n+13),#report table tbody td:nth-child(n+13) span{white-space:normal!important}
+}</style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label></div></div>
 <details><summary>Offices included in this tab</summary><div class="bar" id="offices"></div></details>
@@ -199,11 +210,11 @@ tbody tr td.pon,tbody tr td.pon span{font-weight:800!important}</style></head><b
 <label>Filter <select id="by"><option value="b">Ticket solved time</option><option value="a">Ticket received time</option><option value="as">Engineer assigned time</option></select></label>
 <span class="grp"><label>From <input id="from" class="d" placeholder="Select date" readonly autocomplete="off"></label>
 <label>To <input id="to" class="d" placeholder="Select date" readonly autocomplete="off"></label></span>
-<label>Support type <select id="st"><option value="" selected>All</option><option>Physical Support</option><option>Phone Support</option></select></label>
+<label>Support type <select id="st"><option value="">All</option><option selected>Physical Support</option><option>Phone Support</option></select></label>
 <button id="clear">Clear filters</button><span class="grp"><label><input type="checkbox" id="am" class="round"> 8:00–9:00 AM</label><label><input type="checkbox" id="am2" class="round"> 8:00–10:00 AM</label><label><input type="checkbox" id="pm" class="round"> 8:00–11:00 PM</label><label><input type="checkbox" id="pm2" class="round"> 8:00–11:59 PM</label></span>
 
 
-<button id="dl">Download Excel</button></div>
+<input type="search" id="q" placeholder="🔍 Search" aria-label="Search tickets"><button id="dl">Download Excel</button></div>
 <div id="sum" class="bar"></div>
 <details id="tsum"><summary>Date &amp; time wise summary (ticket solved time)</summary><div id="tbody_sum"></div></details>
 <div class="wrap"><table><thead></thead><tbody></tbody></table></div>
@@ -307,6 +318,7 @@ async function copy(text,el){let ok=true;const host=el.closest('dialog')||docume
 function draw(){const zc={All:'#0d2f63',Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zname();
  const hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
  view=data.filter(x=>{const d=x[k];if(!inTab(x)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
+  const q=$('q').value.trim().toLowerCase();if(q&&!row(x).slice(0,cols.length).join(' ').toLowerCase().includes(q))return false;
   if(seen.has(x.ref))return false;seen.add(x.ref);return true}).sort((a,b)=>a.b-b.b);
  const pages=Math.max(1,Math.ceil(view.length/100));page=Math.min(Math.max(page,0),pages-1);
  const times=view.filter(x=>down(x)).map(x=>{const[h,m,s]=down(x).split(':');return+h+m/60+s/3600}).filter(v=>!isNaN(v)),avg=times.length?(times.reduce((a,b)=>a+b,0)/times.length).toFixed(2):'0';
@@ -319,9 +331,10 @@ function draw(){const zc={All:'#0d2f63',Motijheel:'#1554b0',Naraynganj:'#00707a'
  $('pg').textContent=`Page ${page+1} / ${pages}`;summary()}
 $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
-function reset(){['from','to'].forEach(i=>$(i).value='');$('st').value='';page=0}
+function reset(){['q','from','to'].forEach(i=>$(i).value='');$('st').value='Physical Support';page=0}
 $('clear').onclick=()=>{reset();Object.keys(slots).forEach(i=>$(i).checked=false);draw()};
 ['from','to','by','st',...Object.keys(slots)].forEach(i=>$(i).oninput=()=>{page=0;draw()});
+$('q').oninput=()=>{page=0;draw()};
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),all=view[tr.dataset.i].all;
  $('det').innerHTML=[...all.filter(f=>!long(f)),...all.filter(long)].map(f=>`<div class="f ${long(f)?'w':''}"><dt>${esc(f[0])}</dt><dd>${esc(f[1])||'-'}</dd></div>`).join('');
