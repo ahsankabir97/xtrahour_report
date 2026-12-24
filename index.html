@@ -178,6 +178,17 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report tbody td:nth-child(4) span,:root:not([data-theme=light]) #ldlg .tk{color:#8ab8ff!important}}:root[data-theme=dark] #report tbody td:nth-child(4) span,:root[data-theme=dark] #ldlg .tk{color:#8ab8ff!important}
 .hm{font:600 14px/2 Poppins,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
 .hm b{font-weight:600;font-size:13px}.hm .h,.hm .t{font-weight:600;letter-spacing:.4px}.hm span[data-d]{font-weight:700;font-size:15px}.hm>*{align-content:center}
+.side{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px}
+.card2{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;max-width:100%}.gr{flex:1 1 300px;max-width:460px}.gr h3{margin:0 0 8px!important}.gr .pie+h3,.gr .hb+h3{margin-top:14px!important}
+.hm{gap:2px;min-width:0;margin:0;font-size:11.5px;line-height:1.75}.hm>*{border-radius:5px;padding:0 3px}.hm b{font-size:10.5px}.hm span[data-d]{font-size:11.5px}.hm .h,.hm .t{letter-spacing:0}
+.hb{display:grid;grid-template-columns:38px 1fr 26px;gap:4px 8px;align-items:center;font-size:11px;font-weight:600}.hb div{height:13px;border-radius:4px;background:color-mix(in srgb,var(--zc) 9%,var(--card))}
+.hb i{display:block;height:100%;border-radius:4px;background:var(--zc)}.hb .mx i{background:linear-gradient(90deg,#ff9f2e,#e0252f)}.hb b{text-align:right}
+.side{align-items:stretch}.card2 h3{margin:0 0 8px!important;font-size:13px;line-height:18px}
+.card2{box-shadow:0 3px 10px #0b255014;padding:12px}.gr{flex:1 1 270px;max-width:480px}
+.hm,.hb{grid-auto-rows:22px;row-gap:2px}.hm>*{line-height:22px;padding-top:0;padding-bottom:0}
+.hb{grid-template-columns:44px 1fr 40px;column-gap:8px;text-align:center}.hb>span,.hb>b{line-height:22px}.hb>b{text-align:center}
+.hb em{font:600 11px/22px Poppins,'Segoe UI',Arial,sans-serif;background:var(--zc);color:#fff;border-radius:5px}
+.hb em:nth-last-child(-n+3){background:#0d2f63}.hb div{height:14px}.sc{padding-bottom:0}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
@@ -248,19 +259,16 @@ function summary(){const v=view.filter(x=>x.b),box=$('tbody_sum');if(!v.length){
  const hr=h=>`${h%12||12} ${h<12?'AM':'PM'}`,add=(m,k)=>m.set(k,(m.get(k)||0)+1),byD=new Map,byH=new Map,cell=new Map;
  for(const x of v){const d=iso(x.b),h=x.b.getHours();add(byD,d);add(byH,h);add(cell,d+'|'+h)}
  const days=[...byD.keys()].sort(),hours=[...byH.keys()].sort((a,b)=>(a<3)-(b<3)||a-b),top=Math.max(...cell.values()),nice=k=>k.split('-').reverse().join('/');
- const nHr=`repeat(${hours.length},minmax(58px,100px))`,maxD=Math.max(...byD.values()),bestD=days.find(d=>byD.get(d)==maxD),bestH=hours.reduce((a,h)=>byH.get(h)>byH.get(a)?h:a);
- const bars=`<div class="sc"><div class="ch">`+days.map(d=>`<div class="${byD.get(d)==maxD?'mx':''}">${byD.get(d)}<i style="height:${Math.round(byD.get(d)/maxD*140)}px"></i>${nice(d).slice(0,5)}</div>`).join('')+'</div></div>';
+ const nHr=`repeat(${hours.length},minmax(30px,40px))`,maxD=Math.max(...byD.values()),bestD=days.find(d=>byD.get(d)==maxD),bestH=hours.reduce((a,h)=>byH.get(h)>byH.get(a)?h:a);
+ const bars='<div class="hb"><em>Date</em><em>Solved ticket</em><em>Total</em>'+days.map(d=>`<span>${nice(d).slice(0,5)}</span><div class="${byD.get(d)==maxD?'mx':''}"><i style="width:${byD.get(d)/maxD*100}%"></i></div><b>${byD.get(d)}</b>`).join('')+`<em>Total</em><em></em><em>${v.length}</em></div>`;
  const num=(d,h)=>`data-d="${d}" data-h="${h}" tabindex="0" role="button" title="Click to see tickets"`;
  let g='<b class="h">Date</b>'+hours.map(h=>`<b class="h">${hr(h)}</b>`).join('')+'<b class="t">Total</b>';
  for(const d of days)g+=`<b>${nice(d)}</b>`+hours.map(h=>{const n=cell.get(d+'|'+h)||0;return`<span class="${n?'l'+Math.ceil(n/top*4):'e'}" ${n?num(d,h):''}>${n||'·'}</span>`}).join('')+`<b ${num(d,'')}>${byD.get(d)}</b>`;
  g+='<b class="t">Total</b>'+hours.map(h=>`<b class="t" ${num('',h)}>${byH.get(h)}</b>`).join('')+`<b class="t" ${num('','')}>${v.length}</b>`;
- const met=v.filter(x=>sla(x)=='SLA Meet').length,miss=v.filter(x=>sla(x)=='SLA Not Meet').length,all=met+miss,pc=n=>all?(n*100/all).toFixed(1):'0';
- const donut=`<h3>SLA chart</h3><div class="pie"><div class="do" role="img" aria-label="SLA Meet ${pc(met)}%" style="background:conic-gradient(#12853a 0 ${pc(met)}%,#e8740c 0 100%)"><span><b>${pc(met)}%</b>SLA Meet</span></div><div class="lg"><p><i style="background:#12853a"></i>SLA Meet: <b>${met}</b> (${pc(met)}%)</p><p><i style="background:#e8740c"></i>SLA Not Meet: <b>${miss}</b> (${pc(miss)}%)</p></div></div>`;
- const tab=(k,l)=>`<button type="button" data-t="${k}" aria-pressed="${sumTab==k}">${l}</button>`,chip=(l,x)=>`<span>${l}<b>${x}</b></span>`;
+ const chip=(l,x)=>`<span>${l}<b>${x}</b></span>`;
  const key='<div class="key">Less'+['#ffefc7','#ffd776','#ff9f2e','#e0252f'].map(c=>`<i style="background:${c}"></i>`).join('')+'More</div>';
- box.innerHTML=`<div class="shead"><div class="seg">${tab('table','Table')}${tab('graph','Graph')}</div><div class="chips">${chip('Total solved',v.length)}${chip('Busiest date',nice(bestD)+' ('+maxD+')')}${chip('Busiest time',hr(bestH)+' ('+byH.get(bestH)+')')}</div></div>`+(sumTab=='table'?`<div class="sc"><div class="hm" style="grid-template-columns:100px ${nHr} 64px">${g}</div></div>${key}`:`<h3>Date wise solved ticket</h3>${bars}${all?donut:''}`)}
-let sumTab='table';
-$('tbody_sum').onclick=e=>{const{t,d,h}=e.target.dataset;if(t){sumTab=t;summary()}else if(d!==undefined)list(d,h)};
+ box.innerHTML=`<div class="shead"><div class="chips">${chip('Total solved',v.length)}${chip('Busiest date',nice(bestD)+' ('+maxD+')')}${chip('Busiest time',hr(bestH)+' ('+byH.get(bestH)+')')}</div></div><div class="side"><div class="card2 tbl"><h3>Date and time table</h3><div class="sc"><div class="hm" style="grid-template-columns:76px ${nHr} 42px">${g}</div></div>${key}</div><div class="card2 gr"><h3>Date wise solved ticket</h3>${bars}</div></div>`}
+$('tbody_sum').onclick=e=>{const{d,h}=e.target.dataset;if(d!==undefined)list(d,h)};
 $('tbody_sum').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.d!==undefined){e.preventDefault();list(e.target.dataset.d,e.target.dataset.h)}};
 function list(d,h){const v=view.filter(x=>x.b&&(!d||iso(x.b)==d)&&(h===''||x.b.getHours()==h));
  $('lt').textContent=[d&&d.split('-').reverse().join('/'),h!==''&&`${h%12||12} ${h<12?'AM':'PM'}`].filter(Boolean).join(', ')||'All dates';$('lt').textContent+=` : ${v.length} ticket${v.length>1?'s':''}`;
