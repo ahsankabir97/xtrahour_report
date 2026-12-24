@@ -288,6 +288,18 @@ button,#tabs button,.up,#st,#fp .chip span,#tsum .seg button{box-shadow:0 3px 7p
 #fp label.chip:has(#am) input:checked+span,#fp label.chip:has(#am2) input:checked+span{background:#e86a00!important;border-color:#e86a00!important;color:#fff!important}
 #fp label.chip:has(#pm) input:checked+span,#fp label.chip:has(#pm2) input:checked+span{background:#111!important;border-color:#111!important;color:#fff!important}
 #report #fp #clear,#report #fp #sumbtn{font-family:inherit!important;font-size:13px!important;font-weight:800!important;line-height:1.4!important}
+#fp .fg{background:color-mix(in srgb,var(--fc,#2563eb) 14%,var(--card))!important;border-color:color-mix(in srgb,var(--fc,#2563eb) 40%,var(--card))!important;border-left-color:var(--fc,#2563eb)!important}
+#fp .frow:first-child .fg:nth-of-type(2){--fc:#7c3aed}#fp .frow.sep .fg:nth-of-type(1){--fc:#0d9488}#fp .frow.sep .fg:nth-of-type(2){--fc:#ea8a00}
+#fp .chip input:not(:checked)+span,#fp input.d,#fp select{background:var(--card)!important}
+#fp .frow{padding:3px 0!important}#fp .fg{min-height:30px!important;padding:2px 10px!important}
+#fp .chip span{line-height:20px!important}#fp input.d,#fp select{height:22px!important}
+#report #fp #clear,#report #fp #sumbtn{min-height:30px!important;height:30px!important;padding:0 14px!important}
+#fp{padding:4px 14px!important;margin:8px 0 12px!important}
+#fp .frow{padding:7px 0!important;gap:10px 18px!important}
+#fp .fg{min-height:36px!important;padding:4px 12px!important;gap:10px!important}
+#fp .chips2,#fp .range,#fp .acts{gap:8px!important}
+#report #fp #clear,#report #fp #sumbtn{min-height:34px!important;height:34px!important;padding:0 16px!important}
+#sum{gap:10px!important;margin-bottom:10px}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label></div></div>
