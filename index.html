@@ -6,6 +6,7 @@
 <meta name="claude:search" content="A complaint ticket report viewer. Upload an Excel report, switch between zone tabs, filter by date or text, and see ticket details with down time in a table.">
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#5d6b7a;--line:#c5d0dc;--head:#a9c4f2;--acc:#1554b0;--on:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101720;--card:#18222e;--ink:#e6edf5;--mute:#9aabbd;--line:#334252;--head:#274674;--acc:#7fb0ff;--on:#08121f}}
@@ -175,6 +176,8 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 .tip{position:fixed;transform:translate(-50%,-100%);background:#12853a;color:#fff;font-weight:800;font-size:11px;padding:3px 10px;border-radius:6px;pointer-events:none;z-index:50;white-space:nowrap}
 #report tbody td:nth-child(4) span,#ldlg .tk{font-weight:800!important;color:#0d47c9!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report tbody td:nth-child(4) span,:root:not([data-theme=light]) #ldlg .tk{color:#8ab8ff!important}}:root[data-theme=dark] #report tbody td:nth-child(4) span,:root[data-theme=dark] #ldlg .tk{color:#8ab8ff!important}
+.hm{font:600 14px/2 Poppins,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.hm b{font-weight:600;font-size:13px}.hm .h,.hm .t{font-weight:600;letter-spacing:.4px}.hm span[data-d]{font-weight:700;font-size:15px}.hm>*{align-content:center}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
