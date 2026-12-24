@@ -48,7 +48,7 @@ th{text-align:center;vertical-align:middle}
 input.d{width:17ch}
 #cal{position:absolute;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;width:250px;box-shadow:0 6px 20px #0004}#cal[hidden]{display:none}
 #cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin:6px 0}#cal .g button{padding:3px 0;border:0}#cal .h,#cal .f{display:flex;justify-content:space-between;align-items:center;gap:4px}
-@media(min-width:851px){tbody td:not(:last-child){text-align:center}}
+@media(min-width:851px){tbody td{text-align:center}}
 tbody td:not(.ok):not(.no){color:#06245c;font-weight:600}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) tbody td:not(.ok):not(.no){color:#eaf2ff}}:root[data-theme=dark] tbody td:not(.ok):not(.no){color:#eaf2ff}
 summary,.panel label,.panel input,.panel select,.panel button,.kpi,#msg{font-weight:800}
@@ -130,6 +130,10 @@ tbody td:nth-child(10),tbody td:nth-child(11){color:#0b7a31;font-weight:800}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report tbody td:nth-child(10),:root:not([data-theme=light]) #report tbody td:nth-child(11){color:#4ade80}}
 :root[data-theme=dark] #report tbody td:nth-child(10),:root[data-theme=dark] #report tbody td:nth-child(11){color:#4ade80}
 @media(min-width:851px){#report tbody td:nth-child(6) span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:190px}}
+thead th{border:1px solid color-mix(in srgb,var(--zc) 60%,var(--card));border-bottom:2px solid var(--zc)}
+tbody td{vertical-align:middle;text-align:center}
+tbody td:nth-child(10),tbody td:nth-child(11){color:#00247d!important;font-weight:800!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) tbody td:nth-child(n+10):nth-child(-n+11){color:#9cc2ff!important}}:root[data-theme=dark] tbody td:nth-child(n+10):nth-child(-n+11){color:#9cc2ff!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
@@ -152,7 +156,7 @@ tbody td:nth-child(10),tbody td:nth-child(11){color:#0b7a31;font-weight:800}
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zones={Motijheel:/motij/i,Naraynganj:/naray/i,Barishal:/bari[sz]h?al/i,Sylhet:/sylhet/i};
-const cols=['Date','Zone Name','Office Name','Ticket Number','Customer Code','Customer Name','Ticket Received time','Engineer Assigned time','Ticket solved time','Down time','Solving time','SLA','Support Status','Engr Name','Comments'];
+const cols=['Date','Zone Name','Office Name','Ticket Number','Customer Code','Customer Name','Ticket Received time','Engineer Assigned time','Ticket solved time','Down time','Solving time','SLA','Support Status','Engr Name'];
 let data=[],offices=[],pick={},zone='Motijheel',page=0,view=[];
 function time(v){if(v instanceof Date)return v;const s=String(v||'').trim();
  let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\s+(\d+):(\d+)(?::(\d+))?\s*([AP]M)?)?/i);
@@ -205,7 +209,7 @@ function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d
  const card=(l,v,c='')=>`<div class="kpi">${l}<b class="${c}">${v}</b></div>`;
  $('sum').innerHTML=card(zone+' ticket',view.length)+card('SLA Meet',met,'ok')+card('SLA Not Meet',miss,'no')+card('SLA achievement',pct+'%')+card('Average down time',avg+' hrs')+card('Physical / Phone',n('Physical Support')+' / '+n('Phone Support'))+(met+miss?`<div class="meter" role="img" aria-label="SLA ${pct}%"><i style="width:${pct}%"></i></div>`:'');
  document.querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
- document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="15">${data.length?'No tickets match these filters.':'Upload an Excel file to see the report.'}</td></tr>`;
+ document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).slice(0,cols.length).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="14">${data.length?'No tickets match these filters.':'Upload an Excel file to see the report.'}</td></tr>`;
  $('pg').textContent=`Page ${page+1} / ${pages}`}
 $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;pick[z]??=new Set;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
@@ -218,15 +222,15 @@ document.querySelector('tbody').onclick=show;document.querySelector('tbody').onk
 $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('dl').textContent='Download Excel',2500)};
  if(!view.length)return say('No data to download');
  try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zone} Zone`],[`Date: ${dmy(new Date)}`]];
-  const ws=XLSX.utils.aoa_to_sheet([...top,cols,...view.map(x=>row(x).map(v=>String(v??'').slice(0,32000)))]),last=cols.length-1;
+  const ws=XLSX.utils.aoa_to_sheet([...top,[...cols,'Comments/Feedback'],...view.map(x=>[...row(x).slice(0,cols.length).map(v=>String(v??'').slice(0,32000)),''])]),last=cols.length;
   ws['!merges']=top.map((_,i)=>({s:{r:i,c:0},e:{r:i,c:last}}));
   ws['!cols']=[11,12,18,21,13,22,22,22,22,11,13,13,17,24,60].map(wch=>({wch}));
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:3+view.length,c:last}})};
-  const thin={style:'thin',color:{rgb:'9FB0C3'}},border={top:thin,bottom:thin,left:thin,right:thin};
+  const thin={style:'thin',color:{rgb:'9FB0C3'}},border={top:thin,bottom:thin,left:thin,right:thin},bold={style:'thin',color:{rgb:'0D2F63'}};
   for(let R=0;R<view.length+4;R++)for(let C=0;C<=last;C++){const c=ws[XLSX.utils.encode_cell({r:R,c:C})];if(!c)continue;
    if(R<3)c.s={font:{bold:true,sz:R?12:18,color:{rgb:'0D2F63'}},alignment:{horizontal:'center'}};
-   else if(R==3)c.s={font:{bold:true},fill:{fgColor:{rgb:'A9C4F2'}},alignment:{horizontal:'center',vertical:'center'},border};
-   else c.s={font:c.v=='SLA Meet'?{bold:true,color:{rgb:'0B7A31'}}:c.v=='SLA Not Meet'?{bold:true,color:{rgb:'C95A00'}}:C==9||C==10?{bold:true,color:{rgb:'0B7A31'}}:{},alignment:{horizontal:C==last?'left':'center',vertical:'center'},border}}
+   else if(R==3)c.s={font:{bold:true},fill:{fgColor:{rgb:'A9C4F2'}},alignment:{horizontal:'center',vertical:'center'},border:{top:bold,bottom:bold,left:bold,right:bold}};
+   else c.s={font:c.v=='SLA Meet'?{bold:true,color:{rgb:'0B7A31'}}:c.v=='SLA Not Meet'?{bold:true,color:{rgb:'C95A00'}}:C==9||C==10?{bold:true,color:{rgb:'00247D'}}:{},alignment:{horizontal:C==last?'left':'center',vertical:'center'},border}}
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,zone);
   const name=`Link3_${zone}_Report_${iso(new Date)}.xlsx`,out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
   const dl=await window.claude?.use('downloads');
