@@ -117,7 +117,7 @@ header #by-line{flex-direction:column;align-items:flex-end;gap:4px}header #by-li
 #report .top>.bar{margin:6px 0;padding:6px 10px;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #0001}
 #report #sum{margin-bottom:12px}
 .panel .grp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:3px 8px;border:1px solid var(--line);border-radius:8px}
-#report #dl{background:#d9600a;border:0;box-shadow:0 3px 8px #d9600a66}#report #dl:hover{background:#b84f06}
+#report #dl{background:#12853a;border:0;box-shadow:0 3px 8px #0006}#report #dl:hover{background:#0b6a2c}
 @media(min-width:851px){th:nth-child(1){width:5%}th:nth-child(2){width:5%}th:nth-child(3){width:6%}th:nth-child(4){width:8.4%}th:nth-child(5){width:4.6%}th:nth-child(6){width:8.2%}th:nth-child(7){width:7.4%}th:nth-child(8){width:7.4%}th:nth-child(9){width:7.4%}th:nth-child(10){width:5.4%}th:nth-child(11){width:5.4%}th:nth-child(12){width:6%}th:nth-child(13){width:7.4%}th:nth-child(14){width:7.4%}th:nth-child(15){width:9%}}
 tbody td:nth-child(6) span{-webkit-line-clamp:2}
 @media(min-width:851px){th:nth-child(1){width:5%}th:nth-child(2){width:5%}th:nth-child(3){width:6%}th:nth-child(4){width:8.4%}th:nth-child(5){width:4.6%}th:nth-child(6){width:12%}th:nth-child(7){width:6.8%}th:nth-child(8){width:6.8%}th:nth-child(9){width:6.8%}th:nth-child(10){width:5.4%}th:nth-child(11){width:5.4%}th:nth-child(12){width:6%}th:nth-child(13){width:7.4%}th:nth-child(14){width:7.4%}th:nth-child(15){width:7%}}
@@ -140,6 +140,7 @@ tbody td:nth-child(10),tbody td:nth-child(11){color:#00247d!important;font-weigh
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #det dd{color:#fff}}:root[data-theme=dark] #det dd{color:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #det dt{color:#7fb0ff}}:root[data-theme=dark] #det dt{color:#7fb0ff}
 @media(max-width:850px){#det{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #0005}button:active,.up:active{box-shadow:0 1px 3px #0005;transform:translateY(1px)}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
