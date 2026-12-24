@@ -93,6 +93,7 @@ tbody td{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;font-size:12px}
 @media(max-width:1000px){#by-line{position:static;transform:none;justify-content:center;margin-top:6px}}
 #by-line{gap:10px}#by-line .card{background:none;border:0;border-radius:0;padding:0;color:#fff;line-height:1.25}#by-line .who{border-left:1px solid #ffffff66;padding-left:10px}
 #by-line b,#by-line .who b{font-size:11px}#by-line span,#by-line .who span{font-size:9px;color:#cfe0ff}
+#by-line{opacity:.65;gap:8px}#by-line b,#by-line .who b{font-size:9.5px;font-weight:600}#by-line span,#by-line .who span{font-size:8px;font-weight:500}#by-line .who{padding-left:8px}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div class="card who"><span>PREPARED BY</span><b>AHSANUL KABIR (L3T954)</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv"></label></div></div>
@@ -105,13 +106,13 @@ tbody td{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;font-size:12px}
 <button id="clear">Clear filters</button>
 <input type="search" id="q" placeholder="Ticket, customer, engineer…">
 <label><input type="checkbox" id="uniq" checked> Hide duplicate tickets</label>
-<button id="copy">Copy table</button></div>
+<button id="dl">Download Excel</button></div>
 <div id="sum" class="bar"></div>
 <div class="wrap"><table><thead></thead><tbody></tbody></table></div>
 <div class="bar"><button id="prev">Previous</button><span id="pg" class="m"></span><button id="next">Next</button></div>
 </main>
 <dialog id="dlg"><form method="dialog"><button>Close</button></form><dl id="det"></dl></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zones={Motijheel:/motij/i,Naraynganj:/naray/i,Barishal:/bari[sz]h?al/i,Sylhet:/sylhet/i};
@@ -173,25 +174,25 @@ $('clear').onclick=()=>{reset();draw()};
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;$('det').innerHTML=view[tr.dataset.i].all.map(([k,v])=>`<div class="${String(v??'').length>70?'w':''}"><dt>${esc(k)}</dt><dd>${esc(v)||'-'}</dd></div>`).join('');const d=$('dlg');d.showModal();let size=13;d.style.fontSize=size+'px';while(d.scrollHeight>d.clientHeight&&size>9){size-=.5;d.style.fontSize=size+'px'}d.scrollTop=0}
 document.querySelector('tbody').onclick=show;document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
-$('copy').onclick=async()=>{const t=[cols,...view.map(row)].map(r=>r.map(v=>String(v).replace(/\s+/g,' ')).join('\t')).join('\n');
- try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy failed'}setTimeout(()=>$('copy').textContent='Copy table',2000)};
-let mon,a,b,t1,t2;
-function cal(){const y=mon.getFullYear(),m=mon.getMonth(),end=b||a;let g=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<b>${d}</b>`).join('')+'<span></span>'.repeat(new Date(y,m,1).getDay());
- for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=iso(new Date(y,m,d));g+=`<button type="button" data-d="${d}" aria-pressed="${!!a&&k>=iso(a)&&k<=iso(end)}">${d}</button>`}
- const sel=(id,label,n,v,txt)=>`<select id="${id}" aria-label="${label}">`+Array.from({length:n},(_,i)=>`<option value="${i}" ${i==v?'selected':''}>${txt(i)}</option>`).join('')+'</select>';
- const clock=(n,l,v)=>`<div class="h"><b>${l} time</b><span>${sel(n+'h',l+' hour',24,Math.floor(v/60),i=>(i%12||12)+(i<12?' AM':' PM'))} : ${sel(n+'m',l+' minute',60,v%60,p)}</span></div>`;
- $('cal').innerHTML=`<div class="h"><button type="button" data-m="-1" aria-label="Previous month">‹</button><b>${mon.toLocaleString('en-GB',{month:'long',year:'numeric'})}</b><button type="button" data-m="1" aria-label="Next month">›</button></div><p>Click a start date, then an end date.</p><div class="g">${g}</div>${clock('f','From',t1)}${clock('t','To',t2)}<div class="f"><button type="button" data-ok="1">Done</button></div>`}
-const stamp=(d,v)=>`${dmy(d)} ${Math.floor(v/60)%12||12}:${p(v%60)} ${v<720?'AM':'PM'}`;
-function put(){if(!a)return;$('from').value=stamp(a,t1);$('to').value=stamp(b||a,t2);page=0;draw()}
-for(const id of ['from','to'])$(id).onclick=e=>{e.stopPropagation();const x=time($('from').value),y=time($('to').value),mins=d=>d.getHours()*60+d.getMinutes();
- a=x||y;b=y||x;t1=x?mins(x):0;t2=y?mins(y):1439;const d=(id=='to'?b:a)||data.reduce((n,r)=>r.b>n?r.b:n,0)||new Date;mon=new Date(d.getFullYear(),d.getMonth(),1);cal();
- const c=$('cal'),q=e.target.getBoundingClientRect();c.hidden=false;c.style.left=Math.max(4,Math.min(q.left+scrollX,innerWidth-268))+'px';c.style.top=q.bottom+scrollY+4+'px'};
-$('cal').onclick=e=>{e.stopPropagation();const d=e.target.dataset;if(d.m){mon.setMonth(mon.getMonth()+ +d.m);cal()}
- if(d.d){const n=new Date(mon.getFullYear(),mon.getMonth(),+d.d);if(!a||b||n<a){a=n;b=null}else b=n;put();cal()}
- if(d.ok){put();$('cal').hidden=true}};
-$('cal').onchange=e=>{const v=+e.target.value,up=old=>e.target.id[1]=='h'?v*60+old%60:old-old%60+v;if(e.target.id[0]=='f')t1=up(t1);else t2=up(t2);put()};
-document.addEventListener('click',()=>$('cal').hidden=true);document.addEventListener('keydown',e=>{if(e.key=='Escape')$('cal').hidden=true});
-new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')).observe(document.querySelector('header'));
+$('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('dl').textContent='Download Excel',2500)};
+ if(!view.length)return say('No data to download');
+ try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zone} Zone`],[`Prepared by Ahsanul Kabir (L3T954) | ${dmy(new Date)}`]];
+  const ws=XLSX.utils.aoa_to_sheet([...top,cols,...view.map(x=>row(x).map(v=>String(v??'').slice(0,32000)))]),last=cols.length-1;
+  ws['!merges']=top.map((_,i)=>({s:{r:i,c:0},e:{r:i,c:last}}));
+  ws['!cols']=[11,12,18,21,13,30,22,22,11,13,17,24,60].map(wch=>({wch}));
+  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:3+view.length,c:last}})};
+  const thin={style:'thin',color:{rgb:'9FB0C3'}},border={top:thin,bottom:thin,left:thin,right:thin};
+  for(let R=0;R<view.length+4;R++)for(let C=0;C<=last;C++){const c=ws[XLSX.utils.encode_cell({r:R,c:C})];if(!c)continue;
+   if(R<3)c.s={font:{bold:true,sz:R?12:18,color:{rgb:'0D2F63'}},alignment:{horizontal:'center'}};
+   else if(R==3)c.s={font:{bold:true},fill:{fgColor:{rgb:'A9C4F2'}},alignment:{horizontal:'center',vertical:'center'},border};
+   else c.s={font:c.v=='SLA Meet'?{bold:true,color:{rgb:'0B7A31'}}:c.v=='SLA Not Meet'?{bold:true,color:{rgb:'C95A00'}}:{},alignment:{horizontal:C==last?'left':'center',vertical:'center'},border}}
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,zone);
+  const name=`Link3_${zone}_Report_${iso(new Date)}.xlsx`,out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+  const dl=await window.claude?.use('downloads');
+  if(dl)await dl.save({filename:name,data:out});else XLSX.writeFile(wb,name);
+  say('Downloaded')
+ }catch(e){say(e.code=='declined'?'Download cancelled':'Download failed')}};
+
 {const n=new Date;$('day').textContent=n.toLocaleDateString('en-US',{weekday:'long'});$('today').textContent=n.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
 tabs();
 </script></body></html>
