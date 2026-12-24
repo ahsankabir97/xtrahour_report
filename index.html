@@ -75,7 +75,7 @@ input.d{width:21ch}#cal{width:260px}#cal p{margin:4px 0 0;font-size:11px;color:v
 header{background:linear-gradient(100deg,#081f45,#14468f 55%,#081f45);box-shadow:0 3px 12px #0004}
 #zn{display:inline-block;margin-left:8px;padding:1px 14px;border-radius:20px;background:var(--zc);border:2px solid #fff;color:#fff;font-weight:800;font-size:14px}
 #tabs{gap:8px;margin:8px 0}#tabs button{font-size:15px;font-weight:800;padding:6px 24px;border:2px solid var(--z);color:var(--z);background:var(--card);border-radius:8px}
-#tabs [data-z=Motijheel]{--z:#1554b0}#tabs [data-z=Naraynganj]{--z:#00707a}#tabs [data-z=Barishal]{--z:#6d28a8}#tabs [data-z=Sylhet]{--z:#9b1c4a}
+#tabs [data-z=All]{--z:#0d2f63}#tabs [data-z=Motijheel]{--z:#1554b0}#tabs [data-z=Naraynganj]{--z:#00707a}#tabs [data-z=Barishal]{--z:#6d28a8}#tabs [data-z=Sylhet]{--z:#9b1c4a}
 #tabs button[aria-pressed=true]{background:var(--z);border-color:var(--z);color:#fff;box-shadow:0 4px 10px #0004}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #tabs button[aria-pressed=false]{color:#fff}}:root[data-theme=dark] #tabs button[aria-pressed=false]{color:#fff}
 .panel{border-left-color:var(--zc);box-shadow:0 2px 8px #0001}.kpi{border-top:3px solid var(--zc);box-shadow:0 2px 8px #0001}
@@ -189,8 +189,10 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 .hb{grid-template-columns:44px 1fr 40px;column-gap:8px;text-align:center}.hb>span,.hb>b{line-height:22px}.hb>b{text-align:center}
 .hb em{font:600 11px/22px Poppins,'Segoe UI',Arial,sans-serif;background:var(--zc);color:#fff;border-radius:5px}
 .hb em:nth-last-child(-n+3){background:#0d2f63}.hb div{height:14px}.sc{padding-bottom:0}
+@media(min-width:1100px){.bar.panel{flex-wrap:nowrap;align-items:center}#report .panel #dl{margin-left:auto;flex:none}}
+#report tbody tr,#report tbody tr:hover,#report tbody tr:focus,#report tbody tr:focus-visible{outline:none}#report tbody tr:focus-visible{background:#ffedaa66}
 </style></head><body>
-<header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir (AM)</b></div></div></header><div id="cal" hidden></div>
+<header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label></div></div>
 <details><summary>Offices included in this tab</summary><div class="bar" id="offices"></div></details>
 <div class="bar panel">
@@ -200,7 +202,7 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 <label>Support type <select id="st"><option value="" selected>All</option><option>Physical Support</option><option>Phone Support</option></select></label>
 <button id="clear">Clear filters</button><span class="grp"><label><input type="checkbox" id="am" class="round"> 8:00–9:00 AM</label><label><input type="checkbox" id="am2" class="round"> 8:00–10:00 AM</label><label><input type="checkbox" id="pm" class="round"> 8:00–11:00 PM</label><label><input type="checkbox" id="pm2" class="round"> 8:00–11:59 PM</label></span>
 
-<label><input type="checkbox" id="uniq" checked> Hide duplicate tickets</label>
+
 <button id="dl">Download Excel</button></div>
 <div id="sum" class="bar"></div>
 <details id="tsum"><summary>Date &amp; time wise summary (ticket solved time)</summary><div id="tbody_sum"></div></details>
@@ -212,9 +214,9 @@ button,#tabs button,#tabs button[aria-pressed=true],.up{box-shadow:0 3px 7px #00
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const zones={Motijheel:/motij/i,Naraynganj:/naray/i,Barishal:/bari[sz]h?al/i,Sylhet:/sylhet/i};
+const zones={Motijheel:/motij|se?h?gun\s*-?\s*bag|(old|puran)\s*-?\s*dhaka/i,Naraynganj:/naray|mun[sc]h?i\s*-?\s*g[ao]nj|sidd?h?i(r|rr)\s*-?\s*g[ao]nj/i,Barishal:/bari[sz]h?al/i,Sylhet:/sylhet/i};
 const cols=['Date','Zone Name','Office Name','Ticket Number','Customer Code','Customer Name','Ticket Received time','Engineer Assigned time','Ticket solved time','Down time','Solving time','SLA','Support Status','Engr Name'];
-let data=[],offices=[],pick={},zone='Motijheel',page=0,view=[];
+let data=[],offices=[],pick={},zone='All',page=0,view=[];
 function time(v){if(v instanceof Date)return v;const s=String(v||'').trim();
  let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\s+(\d+):(\d+)(?::(\d+))?\s*([AP]M)?)?/i);
  if(m){let h=+(m[4]||0);if(m[7])h=h%12+(/p/i.test(m[7])?12:0);return new Date(+m[3],m[2]-1,+m[1],h,+(m[5]||0),+(m[6]||0))}
@@ -244,7 +246,7 @@ async function load(e,add){const files=[...e.target.files];e.target.value='';if(
   const old=new Set(add?offices:[]);data=rows;loaded=[...(add?loaded:[]),...files.map(f=>f.name)];
   offices=[...new Set(data.map(x=>x.office))].sort();
   for(const z in zones){const fresh=offices.filter(o=>!old.has(o)&&zones[z].test(o));pick[z]=new Set([...(add&&pick[z]||[]),...fresh])}
-  if(!add)reset();page=0;$('msg').textContent=`${loaded.length} file${loaded.length>1?'s':''}: ${data.length} rows`;$('msg').title=loaded.join(', ');tabs()
+  if(!add){reset();zone='All'}page=0;$('msg').textContent=`${loaded.length} file${loaded.length>1?'s':''}: ${data.length} rows`;$('msg').title=loaded.join(', ');tabs()
  }catch(err){$('msg').textContent='Could not read the file. '+err.message}}
 $('file').onchange=e=>load(e,false);
 function down(x){if(!x.a||!x.b||x.b<x.a)return'';const s=Math.round((x.b-x.a)/1000);return`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
@@ -252,9 +254,14 @@ const sla=x=>!down(x)?'':x.b-x.a<=144e5?'SLA Meet':'SLA Not Meet';
 const slots={am:[480,540],am2:[480,600],pm:[1200,1380],pm2:[1200,1439]};
 function period(){let x=time($('from').value),y=time($('to').value);const on=Object.keys(slots).filter(i=>$(i).checked).map(i=>slots[i]);if(!x&&!y&&!on.length)return null;x=x||y;y=y||x;const first=x&&iso(x<y?x:y),last=x&&iso(x<y?y:x);
  return d=>{const k=iso(d),m=d.getHours()*60+d.getMinutes();return(!x||(k>=first&&k<=last))&&(!on.length||on.some(([a,b])=>m>=a&&m<=b))}}
-const row=x=>[dmy(x.b),zone,x.office.replace(/\s*(support\s*)?office\b.*$/i,'')||x.office,x.ref,x.code,x.name,full(x.a),full(x.as)||x.asRaw||'Not Assigned',full(x.b),down(x),down({a:x.as,b:x.b}),sla(x),x.status,x.eng,x.note];
-function tabs(){$('tabs').innerHTML=Object.keys(zones).map(z=>`<button data-z="${z}" aria-pressed="${z==zone}">${z} (${new Set(data.filter(x=>pick[z]?.has(x.office)).map(x=>x.ref)).size})</button>`).join('');
- $('offices').innerHTML=offices.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${pick[zone].has(o)?'checked':''}>${esc(o)}</label>`).join('');draw()}
+const zoneOf=x=>Object.keys(zones).find(z=>pick[z]?.has(x.office))||'';
+const inTab=x=>zone=='All'?!!zoneOf(x):!!pick[zone]?.has(x.office);
+const zname=()=>zone=='All'?'All Zone':zone+' Zone';
+const row=x=>[dmy(x.b),zone=='All'?zoneOf(x):zone,x.office.replace(/\s*(support\s*)?office\b.*$/i,'')||x.office,x.ref,x.code,x.name,full(x.a),full(x.as)||x.asRaw||'Not Assigned',full(x.b),down(x),down({a:x.as,b:x.b}),sla(x),x.status,x.eng,x.note];
+function tabs(){const count=f=>new Set(data.filter(f).map(x=>x.ref)).size;
+ $('tabs').innerHTML=['All',...Object.keys(zones)].map(z=>`<button data-z="${z}" aria-pressed="${z==zone}">${z=='All'?'All Zone':z} (${count(x=>z=='All'?zoneOf(x):pick[z]?.has(x.office))})</button>`).join('');
+ document.querySelector('details:not(#tsum)').hidden=zone=='All';
+ $('offices').innerHTML=zone=='All'?'':offices.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${pick[zone]?.has(o)?'checked':''}>${esc(o)}</label>`).join('');draw()}
 function summary(){const v=view.filter(x=>x.b),box=$('tbody_sum');if(!v.length){box.innerHTML='<p class="m">No solved tickets to summarize.</p>';return}
  const hr=h=>`${h%12||12} ${h<12?'AM':'PM'}`,add=(m,k)=>m.set(k,(m.get(k)||0)+1),byD=new Map,byH=new Map,cell=new Map;
  for(const x of v){const d=iso(x.b),h=x.b.getHours();add(byD,d);add(byH,h);add(cell,d+'|'+h)}
@@ -278,24 +285,24 @@ async function copy(text,el){let ok=true;const host=el.closest('dialog')||docume
  try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;host.append(a);a.select();ok=document.execCommand('copy');a.remove()}
  document.querySelectorAll('.tip').forEach(t=>t.remove());const t=document.createElement('div'),r=el.getBoundingClientRect();t.className='tip';t.setAttribute('role','status');t.textContent=ok?'Copied ✓':'Copy failed';
  t.style.left=r.left+r.width/2+'px';t.style.top=r.top-4+'px';host.append(t);setTimeout(()=>t.remove(),1200)}
-function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zone+' Zone';
+function draw(){const zc={All:'#0d2f63',Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d28a8',Sylhet:'#9b1c4a'}[zone];document.documentElement.style.setProperty('--zc',zc);$('zn').textContent=zname();
  const hit=period(),k=$('by').value,st=$('st').value,seen=new Set;
- view=data.filter(x=>{const d=x[k];if(!pick[zone]?.has(x.office)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
-  if($('uniq').checked){if(seen.has(x.ref))return false;seen.add(x.ref)}return true}).sort((a,b)=>a.b-b.b);
+ view=data.filter(x=>{const d=x[k];if(!inTab(x)||(hit&&!(d&&hit(d)))||(st&&x.status!=st))return false;
+  if(seen.has(x.ref))return false;seen.add(x.ref);return true}).sort((a,b)=>a.b-b.b);
  const pages=Math.max(1,Math.ceil(view.length/100));page=Math.min(Math.max(page,0),pages-1);
  const times=view.filter(x=>down(x)).map(x=>(x.b-x.a)/36e5),avg=times.length?(times.reduce((a,b)=>a+b,0)/times.length).toFixed(2):'0';
  const n=k=>view.filter(x=>x.status==k).length;
  const met=view.filter(x=>sla(x)=='SLA Meet').length,miss=view.filter(x=>sla(x)=='SLA Not Meet').length,pct=met+miss?(met*100/(met+miss)).toFixed(1):'0';
  const card=(l,v,c='')=>`<div class="kpi">${l}<b class="${c}">${v}</b></div>`;
- $('sum').innerHTML=card(zone+' ticket',view.length)+card('SLA Meet',met,'ok')+card('SLA Not Meet',miss,'no')+card('SLA achievement',pct+'%')+card('Average down time',avg+' hrs')+card('Physical / Phone',n('Physical Support')+' / '+n('Phone Support'))+(met+miss?`<div class="meter" role="img" aria-label="SLA ${pct}%"><i style="width:${pct}%"></i></div>`:'');
+ $('sum').innerHTML=card((zone=='All'?'All Zone':zone)+' ticket',view.length)+card('SLA Meet',met,'ok')+card('SLA Not Meet',miss,'no')+card('SLA achievement',pct+'%')+card('Average down time',avg+' hrs')+card('Physical / Phone',n('Physical Support')+' / '+n('Phone Support'))+(met+miss?`<div class="meter" role="img" aria-label="SLA ${pct}%"><i style="width:${pct}%"></i></div>`:'');
  document.querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
  document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).slice(0,cols.length).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="14">${data.length?'No tickets match these filters.':'Upload an Excel file to see the report.'}</td></tr>`;
  $('pg').textContent=`Page ${page+1} / ${pages}`;summary()}
-$('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;pick[z]??=new Set;tabs()}};
+$('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
 function reset(){['from','to'].forEach(i=>$(i).value='');$('st').value='';page=0}
 $('clear').onclick=()=>{reset();Object.keys(slots).forEach(i=>$(i).checked=false);draw()};
-['from','to','by','st','uniq',...Object.keys(slots)].forEach(i=>$(i).oninput=()=>{page=0;draw()});
+['from','to','by','st',...Object.keys(slots)].forEach(i=>$(i).oninput=()=>{page=0;draw()});
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),all=view[tr.dataset.i].all;
  $('det').innerHTML=[...all.filter(f=>!long(f)),...all.filter(long)].map(f=>`<div class="f ${long(f)?'w':''}"><dt>${esc(f[0])}</dt><dd>${esc(f[1])||'-'}</dd></div>`).join('');
@@ -304,7 +311,7 @@ document.querySelector('tbody').onclick=e=>{const td=e.target.closest('tr[data-i
 $('ll').onclick=e=>{const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c,b)};
 $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('dl').textContent='Download Excel',2500)};
  if(!view.length)return say('No data to download');
- try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zone} Zone`],[`Date: ${dmy(new Date)}`]];
+ try{const top=[['Link3 Technologies Ltd'],[`Zone Complaint Report - ${zname()}`],[`Date: ${dmy(new Date)}`]];
   const ws=XLSX.utils.aoa_to_sheet([...top,[...cols,'Comments/Feedback'],...view.map(x=>[...row(x).slice(0,cols.length).map(v=>String(v??'').slice(0,32000)),''])]),last=cols.length;
   ws['!merges']=top.map((_,i)=>({s:{r:i,c:0},e:{r:i,c:last}}));
   ws['!cols']=[11,12,18,21,13,22,22,22,22,11,13,13,17,24,60].map(wch=>({wch}));
@@ -314,8 +321,8 @@ $('dl').onclick=async()=>{const say=t=>{$('dl').textContent=t;setTimeout(()=>$('
    if(R<3)c.s={font:{bold:true,sz:R?12:18,color:{rgb:'0D2F63'}},alignment:{horizontal:'center'}};
    else if(R==3)c.s={font:{bold:true},fill:{fgColor:{rgb:'A9C4F2'}},alignment:{horizontal:'center',vertical:'center'},border:{top:bold,bottom:bold,left:bold,right:bold}};
    else c.s={font:c.v=='SLA Meet'?{bold:true,color:{rgb:'0B7A31'}}:c.v=='SLA Not Meet'?{bold:true,color:{rgb:'C95A00'}}:C==9||C==10?{bold:true,color:{rgb:'00247D'}}:{},alignment:{horizontal:C==last?'left':'center',vertical:'center'},border}}
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,zone);
-  const name=`Link3_${zone}_Report_${iso(new Date)}.xlsx`,out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,zone=='All'?'All Zone':zone);
+  const name=`Link3_${zname().replace(' ','_')}_Report_${iso(new Date)}.xlsx`,out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
   const dl=await window.claude?.use('downloads');
   if(dl)await dl.save({filename:name,data:out});else XLSX.writeFile(wb,name);
   say('Downloaded')
