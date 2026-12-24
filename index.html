@@ -95,6 +95,8 @@ tbody td{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;font-size:12px}
 #by-line b,#by-line .who b{font-size:11px}#by-line span,#by-line .who span{font-size:9px;color:#cfe0ff}
 #by-line{opacity:.65;gap:8px}#by-line b,#by-line .who b{font-size:9.5px;font-weight:600}#by-line span,#by-line .who span{font-size:8px;font-weight:500}#by-line .who{padding-left:8px}
 input.d{width:14ch}
+input.round{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;padding:0;border:2px solid var(--zc,#1554b0);border-radius:50%;background:var(--card);cursor:pointer}input.round:checked{background:var(--zc,#1554b0);box-shadow:inset 0 0 0 2px var(--card)}input.round:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#report #dl{background:#107c41;border-color:#107c41;color:#fff;font-weight:800;padding:4px 16px;border-radius:20px;box-shadow:0 3px 8px #107c4166}#report #dl:hover{background:#0b5e31}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Excel file<input type="file" id="file" accept=".xls,.xlsx,.csv"></label></div></div>
@@ -104,7 +106,7 @@ input.d{width:14ch}
 <label>From <input id="from" class="d" placeholder="Select date" readonly autocomplete="off"></label>
 <label>To <input id="to" class="d" placeholder="Select date" readonly autocomplete="off"></label>
 <label>SLA <select id="sla"><option value="">All</option><option>SLA Meet</option><option>SLA Not Meet</option></select></label>
-<button id="clear">Clear filters</button><span>Daily time: 8:00–9:00 AM and 8:00–11:00 PM</span>
+<button id="clear">Clear filters</button><label><input type="checkbox" id="am" class="round" checked> 8:00–9:00 AM</label><label><input type="checkbox" id="pm" class="round" checked> 8:00–11:00 PM</label>
 <input type="search" id="q" placeholder="Ticket, customer, engineer…">
 <label><input type="checkbox" id="uniq" checked> Hide duplicate tickets</label>
 <button id="dl">Download Excel</button></div>
@@ -146,8 +148,8 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('msg').tex
  }catch(err){$('msg').textContent='Could not read the file. '+err.message}};
 function down(x){if(!x.a||!x.b||x.b<x.a)return'';const s=Math.round((x.b-x.a)/1000);return`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
 const sla=x=>!down(x)?'':x.b-x.a<=144e5?'SLA Meet':'SLA Not Meet';
-function period(){let x=time($('from').value),y=time($('to').value);if(!x&&!y)return null;x=x||y;y=y||x;const first=iso(x<y?x:y),last=iso(x<y?y:x);
- return d=>{const k=iso(d),m=d.getHours()*60+d.getMinutes();return k>=first&&k<=last&&((m>=480&&m<=540)||(m>=1200&&m<=1380))}}
+function period(){let x=time($('from').value),y=time($('to').value);const am=$('am').checked,pm=$('pm').checked;if(!x&&!y&&am==pm)return null;x=x||y;y=y||x;const first=x&&iso(x<y?x:y),last=x&&iso(x<y?y:x);
+ return d=>{const k=iso(d),m=d.getHours()*60+d.getMinutes();return(!x||(k>=first&&k<=last))&&((!am&&!pm)||(am&&m>=480&&m<=540)||(pm&&m>=1200&&m<=1380))}}
 const row=x=>[dmy(x.b),zone,x.area,x.ref,x.code,x.name,full(x.a),full(x.as),full(x.b),down(x),sla(x),x.status,x.eng,x.note];
 function tabs(){$('tabs').innerHTML=Object.keys(zones).map(z=>`<button data-z="${z}" aria-pressed="${z==zone}">${z} (${new Set(data.filter(x=>pick[z]?.has(x.office)).map(x=>x.ref)).size})</button>`).join('');
  $('offices').innerHTML=offices.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${pick[zone].has(o)?'checked':''}>${esc(o)}</label>`).join('');draw()}
@@ -168,8 +170,8 @@ function draw(){const zc={Motijheel:'#1554b0',Naraynganj:'#00707a',Barishal:'#6d
 $('tabs').onclick=e=>{const z=e.target.dataset.z;if(z){zone=z;page=0;pick[z]??=new Set;tabs()}};
 $('offices').onchange=e=>{pick[zone][e.target.checked?'add':'delete'](e.target.value);page=0;tabs()};
 function reset(){['from','to','q','sla'].forEach(i=>$(i).value='');page=0}
-$('clear').onclick=()=>{reset();draw()};
-['from','to','by','sla','q','uniq'].forEach(i=>$(i).oninput=()=>{page=0;draw()});
+$('clear').onclick=()=>{reset();$('am').checked=$('pm').checked=true;draw()};
+['from','to','by','sla','q','uniq','am','pm'].forEach(i=>$(i).oninput=()=>{page=0;draw()});
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;$('det').innerHTML=view[tr.dataset.i].all.map(([k,v])=>`<div class="${String(v??'').length>70?'w':''}"><dt>${esc(k)}</dt><dd>${esc(v)||'-'}</dd></div>`).join('');const d=$('dlg');d.showModal();let size=13;d.style.fontSize=size+'px';while(d.scrollHeight>d.clientHeight&&size>9){size-=.5;d.style.fontSize=size+'px'}d.scrollTop=0}
 document.querySelector('tbody').onclick=show;document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
