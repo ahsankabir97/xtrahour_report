@@ -300,6 +300,40 @@ button,#tabs button,.up,#st,#fp .chip span,#tsum .seg button{box-shadow:0 3px 7p
 #fp .chips2,#fp .range,#fp .acts{gap:8px!important}
 #report #fp #clear,#report #fp #sumbtn{min-height:34px!important;height:34px!important;padding:0 16px!important}
 #sum{gap:10px!important;margin-bottom:10px}
+#fp .chip span{font-family:'Segoe UI',system-ui,Arial,sans-serif!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.2px;text-shadow:none!important}
+button,.chip span,#fp input.d,#fp select{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease,filter .25s ease!important}
+@media (hover:hover){button:hover,.chip:hover span{transform:translateY(-2px);box-shadow:0 6px 14px #0b255038!important;filter:brightness(1.05);cursor:pointer}
+#fp input.d:hover,#fp select:hover{box-shadow:0 3px 10px #0b255030!important}}
+button:active,.chip:active span{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){button,.chip span{transition:none!important}}
+select option{background:var(--card);color:var(--ink);font-weight:600}
+select option:checked{background:#1d4ed8;color:#fff}
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+#fp select{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:0;border-radius:8px}
+select::picker(select){background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:6px;box-shadow:0 14px 32px #0b255033;opacity:0;translate:0 -6px;transition:opacity .2s,translate .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+select:open::picker(select){opacity:1;translate:0 0}
+@starting-style{select:open::picker(select){opacity:0;translate:0 -6px}}
+select option{padding:8px 12px;border-radius:8px;min-height:0;cursor:pointer;transition:background-color .2s,color .2s,padding .2s}
+select option:hover,select option:focus-visible{background:#e8f0fe;color:#0d2f63;padding-left:16px}
+select option:checked{background:linear-gradient(90deg,#0d2f63,#1d4ed8);color:#fff}
+select option::checkmark{order:1;margin-left:auto}
+}
+button{letter-spacing:.2px}
+button:focus-visible,select:focus-visible,.chip input:focus-visible+span{outline:2px solid #2563eb!important;outline-offset:2px}
+@media (hover:hover){button:hover,.chip:hover span{box-shadow:0 8px 18px #0b255033!important}}
+button:active,.chip:active span{transform:scale(.97)!important;transition-duration:.08s!important}
+#fp,#fp .frow,#fp .fg,#fp .chips2{overflow:visible!important}#fp .frow:first-child{position:relative;z-index:30}
+.slot{position:relative}.slot summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 14px;font:700 12.5px/20px 'Segoe UI',system-ui,sans-serif;box-shadow:0 2px 6px #0b255026;transition:transform .25s,box-shadow .25s,background-color .25s}
+.slot summary::-webkit-details-marker{display:none}.slot summary::after{content:' ▾'}
+.slot summary:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0b255033}
+.slot[data-k=am] summary{color:#e86a00}.slot[data-k=pm] summary{color:var(--ink)}
+.slot[data-k=am].on summary{background:#e86a00;border-color:#e86a00;color:#fff}.slot[data-k=pm].on summary{background:#111;border-color:#111;color:#fff}
+.slot>div{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px #0b255033;white-space:nowrap}
+.slot>div .chip span{display:block;text-align:center}
+#offices,#offices label,#offices span,details:has(#offices)>summary{color:#000!important;font-family:'Segoe UI',system-ui,Arial,sans-serif;font-weight:600;opacity:1!important}
+:root[data-theme=dark] :is(#offices,#offices label,#offices span,details:has(#offices)>summary){color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#offices,#offices label,#offices span,details:has(#offices)>summary){color:#fff!important}}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label></div></div>
@@ -307,7 +341,7 @@ button,#tabs button,.up,#st,#fp .chip span,#tsum .seg button{box-shadow:0 3px 7p
 <div id="fp">
 <div class="frow">
 <div class="fg"><b>Filter by</b><div class="chips2"><label class="chip"><input type="checkbox" id="fb" value="b"><span>Ticket solved time</span></label><label class="chip"><input type="checkbox" id="fa" value="a"><span>Ticket received time</span></label><label class="chip"><input type="checkbox" id="fas" value="as"><span>Engineer assigned time</span></label></div></div>
-<div class="fg"><b>Time slot</b><div class="chips2"><label class="chip"><input type="checkbox" id="am"><span>8:00AM - 9:00AM</span></label><label class="chip"><input type="checkbox" id="am2"><span>8:00AM - 10:00AM</span></label><label class="chip"><input type="checkbox" id="pm"><span>8:00PM - 11:00PM</span></label><label class="chip"><input type="checkbox" id="pm2"><span>8:00PM - 12:00AM</span></label></div></div>
+<div class="fg"><b>Time slot</b><div class="chips2"><details class="slot" data-k="am"><summary>8:00AM - 9:00AM</summary><div><label class="chip"><input type="checkbox" id="am"><span>8:00AM - 9:00AM</span></label><label class="chip"><input type="checkbox" id="am2"><span>8:00AM - 10:00AM</span></label></div></details><details class="slot" data-k="pm"><summary>8:00PM - 11:00PM</summary><div><label class="chip"><input type="checkbox" id="pm"><span>8:00PM - 11:00PM</span></label><label class="chip"><input type="checkbox" id="pm2"><span>8:00PM - 12:00AM</span></label></div></details></div></div>
 </div>
 <div class="frow sep">
 <div class="fg"><b>Date range</b><div class="range"><label>From <input id="from" class="d" placeholder="Select date" readonly autocomplete="off"></label><label>To <input id="to" class="d" placeholder="Select date" readonly autocomplete="off"></label></div></div>
@@ -531,4 +565,11 @@ $('cal').onclick=e=>{e.stopPropagation();const d=e.target.dataset;if(d.m){mon.se
 document.addEventListener('click',()=>$('cal').hidden=true);document.addEventListener('keydown',e=>{if(e.key=='Escape')$('cal').hidden=true});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')).observe(document.querySelector('header'));
 tabs();
-</script></body></html>
+</script><script>
+(()=>{const all=[...document.querySelectorAll('.slot')];
+const sync=()=>all.forEach(d=>{const c=d.querySelector('input:checked');d.classList.toggle('on',!!c);d.querySelector('summary').textContent=(c||d.querySelector('input')).nextElementSibling.textContent});
+document.addEventListener('input',e=>{const d=e.target.closest('.slot');if(d)d.open=false;sync()});
+document.addEventListener('click',e=>{all.forEach(d=>{if(!d.contains(e.target))d.open=false});setTimeout(sync)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')all.forEach(d=>d.open=false)});sync()})();
+</script>
+</body></html>
