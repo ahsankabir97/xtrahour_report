@@ -564,7 +564,10 @@ $('sumbtn').onclick=()=>summaryPage(true);$('back').onclick=()=>summaryPage(fals
 $('q').name='q'+Date.now();
 $('q').oninput=()=>{page=0;draw()};
 $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
-function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),all=view[tr.dataset.i].all;
+function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),raw=view[tr.dataset.i].all;
+ // hide who opened the ticket and repeated information
+ const key=k=>String(k).replace(/[^a-z]/gi,'').toLowerCase(),solved=raw.find(([k])=>key(k)=='solveddate')?.[1];
+ const all=raw.filter(([k,v])=>{const n=key(k);return!(/^(ticket)?open/.test(n)||n=='initiatedate'||n=='closedate'&&String(v)==String(solved))}).map(([k,v])=>key(k)=='area'?[k,[...new Set(String(v??'').split(',').map(x=>x.trim()).filter(Boolean))].join(', ')]:[k,v]);
  $('det').innerHTML=[...all.filter(f=>!long(f)),...all.filter(long)].map(f=>`<div class="f ${long(f)?'w':''}"><dt>${esc(f[0])}</dt><dd>${esc(f[1])||'-'}</dd></div>`).join('');
  const d=$('dlg');d.showModal();let size=13;d.style.fontSize=size+'px';while(d.scrollHeight>d.clientHeight&&size>9){size-=.5;d.style.fontSize=size+'px'}d.scrollTop=0}
 document.querySelector('tbody').onclick=e=>{const td=e.target.closest('tr[data-i] td');if(td&&td.cellIndex==3)copy(String(view[td.parentNode.dataset.i].ref),td);else show(e)};document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
