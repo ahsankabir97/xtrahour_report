@@ -343,6 +343,31 @@ button:active,.chip:active span{transform:scale(.97)!important;transition-durati
 .sv button{padding:6px 14px;border-radius:8px;border:1px solid var(--line);font-weight:700;cursor:pointer}
 .sv [data-open]{background:#1554b0;color:#fff}
 .slot[data-k=all] summary{color:var(--ink)}.slot[data-k=all].on summary{background:var(--zc);border-color:var(--zc);color:#fff}
+
+/* compact layout */
+header{display:block;text-align:center;padding:5px 10px 6px;margin-bottom:2px;min-height:66px}
+header h1{font-size:26px;line-height:1.2}header p{margin:0;font-size:13.5px;line-height:21px}
+#zn{font-size:13px;padding:0 12px;line-height:17px}
+header #by-line{flex-direction:column;align-items:flex-end;gap:2px}
+header #by-line .card{align-items:flex-end;line-height:1.15}
+#by-line b{font-size:13px}#by-line span{font-size:11px}
+header #by-line #prep{padding:1px 9px;font-size:11.5px}
+#tabs{margin:4px 0;gap:6px}#tabs button{font-size:13px;padding:2px 14px}
+#report .top>.bar{margin:4px 0;padding:3px 6px;gap:6px}
+.top .up,.top button{font-size:12px;padding:2px 12px}
+#fp{margin:2px 0}#fp .frow{padding:3px 0;gap:4px 12px}
+#report #sum{margin:4px 0 6px;gap:5px}
+#sum .kpi{padding:1px 8px;border-top-width:2px}
+#tsum{margin-bottom:6px}#tsum>summary{padding:5px 12px;font-size:13px}
+@media(max-width:1000px){header #by-line{position:static;transform:none;width:100%;justify-content:center}}
+#fp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 8px!important}
+#fp .frow{display:contents}
+#fp .frow:first-child::after{content:"";order:1}
+#fp .fg{padding-top:2px!important;padding-bottom:2px!important;min-height:0}
+#fp .fg:has(#st){order:0}#fp .fg:has(#from),#fp #clear,#fp #sumbtn,#fp .acts{order:2}
+#fp .frow:first-child::after{flex-basis:100%;height:0;margin-top:-4px}
+#fp #clear,#fp #sumbtn{height:28px;min-height:0;padding-top:0;padding-bottom:0;font-size:12px}
+
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label><button type="button" class="up" id="savedbtn">📂 Saved files</button></div></div>
