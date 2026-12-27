@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en" class="locked"><head><meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('zcr-login'))document.documentElement.classList.remove('locked')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zone Wise Task Report</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2314468f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23061735%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M32%2032L14%2018M32%2032l19-13M32%2032L17%2050M32%2032l17%2016%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20fill%3D%27%2338d5ff%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2718%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2719%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2750%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2748%27%20r%3D%277%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2710%27%20fill%3D%27%23e0252f%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27/%3E%3C/svg%3E">
@@ -717,7 +718,17 @@ $('slist').onclick=async e=>{const{open:o,del}=e.target.dataset;
  if(del&&confirm('Delete this file? It will be removed for everyone.')){
   try{await api('sessions/'+del,'DELETE');await api('data/'+del,'DELETE');delete list[del];if(cur==del)cur='';options();say('')}catch(err){say('Delete failed. '+err.message)}}};
 // load the newest saved data when the page opens
-(async()=>{try{list=await api('sessions')||{};options();const last=Object.keys(list).sort().pop();if(last&&!data.length)await open(last)}catch(e){say('Could not connect. '+e.message)}})();
+const BOXES=['fb','fa','fas',...Object.keys(slots)];
+let ready=false;
+addEventListener('pagehide',()=>{if(!ready||!sessionStorage.getItem('zcr-login'))return;
+ try{sessionStorage.setItem('zcr-view',JSON.stringify({cur,zone,page,y:scrollY,backY,sum:!$('tsum').hidden,q:$('q').value,from:$('from').value,to:$('to').value,st:$('st').value,on:BOXES.filter(i=>$(i).checked)}))}catch(e){}});
+function restore(v){for(const k of ['q','from','to','st'])$(k).value=v[k];BOXES.forEach(i=>$(i).checked=v.on.includes(i));
+ zone=v.zone;page=v.page;tabs();document.body.dispatchEvent(new Event('input',{bubbles:true}));
+ if(v.sum){summaryPage(true);backY=v.backY}
+ requestAnimationFrame(()=>scrollTo(0,v.y))}
+(async()=>{try{let v=null;try{v=JSON.parse(sessionStorage.getItem('zcr-view'))}catch(e){}
+ list=await api('sessions')||{};options();const id=v&&list[v.cur]?v.cur:Object.keys(list).sort().pop();
+ if(id&&!data.length){await open(id);if(v&&data.length)restore(v)}ready=true}catch(e){say('Could not connect. '+e.message)}})();
 })();
 </script>
 <form id="login" autocomplete="off"><h2>Link3 Technologies Ltd</h2><p>Zone Wise Task Report</p>
@@ -745,7 +756,7 @@ const match=async(u,pw)=>u.open||await hash(pw,u.salt)===u.hash;
 const keep=v=>{try{v?sessionStorage.setItem('zcr-login',JSON.stringify(v)):sessionStorage.removeItem('zcr-login')}catch(e){}};
 const bar=document.querySelector('#fp .frow').appendChild(document.createElement('div'));bar.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-left:auto';
 const add=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='up';b.textContent=text;b.onclick=fn;bar.appendChild(b);return b};
-const manage=add('User management',()=>{g('umsg').textContent='';g('udlg').showModal();list()}),out=add('Log out',()=>{keep(null);location.reload()});
+const manage=add('User management',()=>{g('umsg').textContent='';g('udlg').showModal();list()}),out=add('Log out',()=>{keep(null);try{sessionStorage.removeItem('zcr-view')}catch(e){}location.reload()});
 manage.hidden=true;
 out.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>';
 out.title='Log out';out.setAttribute('aria-label','Log out');out.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;background:#c62828';
@@ -773,7 +784,8 @@ await api('users/'+id,'DELETE');await list();say('User '+id+' removed')}catch(x)
 box.appendChild(row)}}catch(x){box.textContent='Could not load users. '+x.message}}
 g('uform').onsubmit=async e=>{e.preventDefault();const id=g('uid').value.trim().toLowerCase();try{if(!valid(id))throw Error('Office ID can use letters, numbers, - and _ only');if(await find(id))throw Error(id+' already exists. Use Reset password.');await save(id,g('upw').value,g('urole').value);g('uform').reset();say('User '+id+' created');list()}catch(x){say(x.message)}};
 g('uclose').onclick=()=>g('udlg').close();
-(async()=>{try{const v=JSON.parse(sessionStorage.getItem('zcr-login'));if(v){const u=await find(v.id);if(u&&(u.hash||'')===v.hash)enter(v.id,u)}}catch(e){}})();
+(async()=>{try{const v=JSON.parse(sessionStorage.getItem('zcr-login'));if(v){const u=await find(v.id);
+ if(u&&(u.hash||'')===v.hash)enter(v.id,u);else{keep(null);document.documentElement.classList.add('locked')}}}catch(e){}})();
 })();
 </script>
 </body></html>
