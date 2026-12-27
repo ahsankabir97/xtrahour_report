@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en" class="locked"><head><meta charset="utf-8">
-<script>try{if(sessionStorage.getItem('zcr-login'))document.documentElement.classList.remove('locked')}catch(e){}</script>
+<html lang="en"><head><meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zone Wise Task Report</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2314468f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23061735%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M32%2032L14%2018M32%2032l19-13M32%2032L17%2050M32%2032l17%2016%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20fill%3D%27%2338d5ff%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2718%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2719%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2750%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2748%27%20r%3D%277%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2710%27%20fill%3D%27%23e0252f%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27/%3E%3C/svg%3E">
@@ -370,34 +370,13 @@ header #by-line #prep{padding:1px 9px;font-size:11.5px}
 #fp #clear,#fp #sumbtn{height:28px;min-height:0;padding-top:0;padding-bottom:0;font-size:12px}
 
 
-html.locked body>*:not(#login){display:none!important}
-#login{display:none}html.locked body{background:linear-gradient(120deg,#081f45,#14468f 55%,#081f45);min-height:100vh}
-html.locked #login{display:block;max-width:340px;margin:14vh auto 0;background:var(--card);border-radius:14px;border-top:4px solid #e0252f;padding:24px;box-shadow:0 12px 36px #0006;text-align:center}
-#login h2{margin:0;font-size:22px}#login p{margin:2px 0 16px;color:var(--mute);font-size:13px}
-#login input,#login button{display:block;width:100%;height:40px;font-size:14px;margin:0 0 10px;border-radius:8px}
-#login input::placeholder,#udlg input::placeholder{color:#8a94a0;opacity:1}
-#pbox[hidden]{display:none}#login #ptoggle{background:none;border:0;color:inherit;text-decoration:none;font-weight:800}
-#login button{background:#14468f;border-color:#14468f;color:#fff;font-weight:800}
-#lmsg,#umsg{min-height:18px;font-weight:800;font-size:12px}#lmsg{color:#d11f2a}
-#udlg{width:min(520px,96vw);max-height:85vh;background:var(--card);color:var(--ink);border:2px solid #14468f;border-radius:12px;padding:12px}#udlg::backdrop{background:#0006}
-#udlg .uh{display:flex;justify-content:space-between;align-items:center;font-size:15px}
-#udlg form{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}#udlg form input{flex:1;min-width:130px}#udlg input,#udlg button{height:30px}
-.ur{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.ur b{flex:1;min-width:90px;overflow-wrap:anywhere}.ur input{width:170px}
-header #by-line #prep{background:none;color:#fff;opacity:1}header #by-line #prep b{color:#fff;font-size:14px;font-weight:800}
 button.up[hidden]{display:none!important}
 .slot[open]{z-index:60}.slot>div{z-index:60}.fg:has(.slot[open]){position:relative;z-index:60}
 .slot>div.hrs{display:grid;grid-template-columns:repeat(2,max-content);left:auto;right:0;max-height:70vh;overflow-y:auto}.hrs .chip span{width:100%;box-sizing:border-box;text-align:center}.hrs>button{cursor:pointer;font-size:12px;font-weight:800;padding:4px;border-radius:8px}@media(max-width:700px){.slot>div.hrs{grid-template-columns:repeat(2,max-content);max-height:60vh;overflow-y:auto}}
 .hrs{user-select:none;-webkit-user-select:none}
 .slot>div.hrs{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .slot>div.hrs{gap:5px}#fp .hrs .chip span{padding:0 6px!important}
-#udlg[open]{width:min(580px,96vw);padding:0;border:0;border-radius:16px;box-shadow:0 24px 60px #0007}
-#udlg .uh{position:sticky;top:0;z-index:1;padding:14px 18px;background:linear-gradient(100deg,#081f45,#14468f);color:#fff;font-size:17px}
-#udlg #uclose{background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:8px;box-shadow:none!important;cursor:pointer}
-#udlg form{margin:14px 18px;padding:12px;gap:8px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,#14468f 8%,var(--card))}
-#udlg input,#udlg select,#udlg button{height:36px;border-radius:8px;font-size:13px}#udlg select{padding:0 10px;font-weight:700}
-#udlg form button,#udlg .ur button{background:#14468f;border-color:#14468f;color:#fff;font-weight:800;cursor:pointer}
 #umsg{margin:0 18px;font-weight:700;font-size:13px}#ulist{padding:4px 18px 16px}
-#udlg .ur{margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid #14468f;border-radius:10px}
 #dlg{padding:0 14px 14px}#dlg form{position:sticky;top:0;z-index:2;margin:0 -14px 10px;padding:8px 14px;background:linear-gradient(100deg,#081f45,#14468f)}
 #dlg form button{background:#fff;color:#081f45;font-weight:800;font-size:14px;border-radius:8px;cursor:pointer}
 #det{gap:8px}#det .f{padding:8px 12px;border:1px solid #8fb0e0;border-left:4px solid #1554b0;border-radius:8px}
@@ -407,8 +386,6 @@ button.up[hidden]{display:none!important}
 html{scrollbar-gutter:stable}
 *:hover,*:active{transform:none!important;translate:none!important}
 .slot summary{box-sizing:border-box;width:142px;padding-left:4px;padding-right:4px;text-align:center;white-space:nowrap;overflow:hidden}.slot[data-k=all] summary{width:104px}
-#udlg[open]{width:min(680px,96vw)}#udlg .ur button.del{background:#c62828;border-color:#c62828;min-width:128px}.ur b{min-width:150px}
-#udlg select{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:0;padding-top:0;padding-bottom:0;line-height:1}
 #fp .frow>div>button.up{font-size:11.5px!important;padding-left:10px;padding-right:10px}#fp .slot summary{width:132px}#fp .slot[data-k=all] summary{width:98px}
 /* compact ticket details */
 #dlg{padding:0 10px 8px;width:min(1000px,96vw)}#dlg form{margin:0 -10px 6px;padding:4px 10px}#dlg form button{font-size:12px;padding:1px 10px}
@@ -425,6 +402,125 @@ html{scrollbar-gutter:stable}
 #fp .hrs .chip input:checked+span{background:#0b5d1e!important;border-color:#0b5d1e!important;color:#fff!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .slot>div.hrs{background:#14301f!important}:root:not([data-theme=light]) #fp .hrs .chip input:not(:checked)+span,:root:not([data-theme=light]) #fp .hrs>button{background:#1d4029!important}}
 :root[data-theme=dark] .slot>div.hrs{background:#14301f!important}:root[data-theme=dark] #fp .hrs .chip input:not(:checked)+span,:root[data-theme=dark] #fp .hrs>button{background:#1d4029!important}
+/* ===== professional theme (remove this block to get the previous look) ===== */
+:root{--bg:#f4f6f9;--card:#fff;--ink:#172033;--mute:#64748b;--line:#dfe4ec;--brand:#0f2a52;--soft:#f8fafc;--sh:0 1px 2px #0f172a0f,0 1px 3px #0f172a14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e141c;--card:#161f2b;--ink:#e6edf5;--mute:#93a4b8;--line:#2b3949;--soft:#1b2634}}
+:root[data-theme=dark]{--bg:#0e141c;--card:#161f2b;--ink:#e6edf5;--mute:#93a4b8;--line:#2b3949;--soft:#1b2634}
+body{background:var(--bg);padding:0 14px 14px}
+header{margin:0 -14px 8px;padding:9px 20px;min-height:60px;text-align:left;background:var(--brand);border-bottom:3px solid #e0252f;box-shadow:0 2px 8px #0f172a26}
+header h1{font-size:21px;font-weight:700;letter-spacing:.2px}
+header p{font-size:12px;font-weight:500;line-height:18px;opacity:.85}
+#zn{font-size:11px;font-weight:700;border:1px solid #ffffff55;background:#ffffff1f;border-radius:6px;padding:0 8px}
+header #by-line{right:20px}
+header #by-line #prep{border-color:#ffffff33;border-radius:6px}
+body::before{background:var(--brand)}
+#tabs{margin:0;gap:2px}
+#report .top>.bar#tabs{padding:3px;border-radius:10px}
+#report .top>.bar{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh)}
+button,#tabs button,.up,#st,#fp .chip span,#tsum .seg button{box-shadow:none!important}
+#tabs button,#tabs button[aria-pressed=false]{border:0;background:transparent;color:var(--mute)!important;font-weight:700;border-radius:7px;padding:5px 14px}
+#tabs button:hover{background:var(--soft)!important}
+#tabs button[aria-pressed=true],#tabs button[aria-pressed=true]:hover{background:var(--z)!important;color:#fff!important}
+#report .top .up{border-radius:7px;font-weight:700;padding:5px 14px;background:#1d4ed8;border:1px solid #1d4ed8}
+#report .top #savedbtn{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+#fp{border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:4px 12px!important;margin:8px 0!important;background:var(--card)}
+#fp .fg{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none;padding:2px 14px 2px 0!important;border-right:1px solid var(--line)!important}
+#fp .fg>b{color:var(--mute)!important;border:0;padding:0;font-size:10px;font-weight:700;letter-spacing:.7px}
+#fp .chip span{border-color:var(--line);font-weight:600!important;border-radius:7px}
+#fp input.d,#fp select,#fp #q{border:1px solid var(--line)!important;border-radius:7px;font-weight:600}
+#fp .slot summary,.slot summary{box-shadow:none;border-radius:7px;font-weight:600}
+.slot summary:hover{box-shadow:none}
+#report #fp #clear{background:var(--card)!important;color:#b45309!important;border:1px solid #f3c58f!important;border-radius:7px}
+#report #fp #sumbtn{background:var(--brand);border-radius:7px}
+#report #fp #dl{background:#15803d;box-shadow:none;border-radius:7px;height:32px}
+@media (hover:hover){button:hover,.chip:hover span,#fp input.d:hover,#fp select:hover{box-shadow:0 2px 6px #0f172a1f!important}}
+#report #sum{margin:0 0 8px!important;gap:8px!important}
+#sum .kpi,#sum .kpi:nth-child(n){display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--k);border-radius:10px;box-shadow:var(--sh);padding:6px 12px;color:var(--mute);font-size:11px;font-weight:600;min-width:140px}
+#sum .kpi b{font:700 20px/1.3 Outfit,'Segoe UI',sans-serif;color:var(--ink)}
+#sum .kpi b.ok{color:#15803d}#sum .kpi b.no{color:#c2610a}
+#sum .meter{height:4px}
+.wrap{border:1px solid var(--line);box-shadow:var(--sh)}
+#report table thead th{background:#eaeef5;color:var(--ink);font-weight:700;border:0;border-right:1px solid var(--line);border-bottom:2px solid var(--zc);padding:7px 4px!important}
+#report table tbody td{border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:5px 3px!important}
+#report tbody tr:nth-child(even){background:var(--soft)}
+#report tbody tr:hover,#report tbody tr:focus-visible{background:#eaf2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report table thead th{background:#1f2c3d}:root:not([data-theme=light]) #report tbody tr:hover{background:#223650}}
+:root[data-theme=dark] #report table thead th{background:#1f2c3d}:root[data-theme=dark] #report tbody tr:hover{background:#223650}
+#prev,#next{border-radius:7px;font-weight:600;padding:4px 14px}
+#tsum{border-radius:10px;box-shadow:var(--sh)}#tsum .shd{background:var(--brand)}
+@media(max-width:850px){header{text-align:center}header #by-line{right:auto}#fp .fg{border-right:0!important}}
+/* ===== centred, brighter header and accents ===== */
+header,header:hover{text-align:center;padding:12px 20px 13px;min-height:76px;border:0;background:radial-gradient(ellipse 50% 140% at 50% 0,#2f6fd6aa,#0000 70%),linear-gradient(100deg,#06152f,#123a7a 50%,#06152f);box-shadow:0 6px 20px #0b25503d}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#00c6ff,#2563eb,#7c3aed,#e0252f,#ff9f2e)}
+header h1{font-size:30px;font-weight:800;letter-spacing:.8px;line-height:1.15;background:linear-gradient(180deg,#fff 45%,#a9cdff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#cfe0ff;opacity:1;margin-top:3px}
+#zn{letter-spacing:.5px;color:#3b2600;border:0;background:linear-gradient(90deg,#ffd54a,#ffb02e);border-radius:20px;padding:1px 12px}
+#sum .kpi,#sum .kpi:nth-child(n){border:1px solid color-mix(in srgb,var(--k) 35%,var(--card));border-top:3px solid var(--k);background:linear-gradient(160deg,color-mix(in srgb,var(--k) 17%,var(--card)),var(--card) 75%);text-align:center}
+#sum .kpi b,#sum .kpi b.ok,#sum .kpi b.no{font-size:24px;color:color-mix(in srgb,var(--k) 85%,var(--ink))}
+#report table thead th{background:linear-gradient(180deg,#17427f,#0f2a52);color:#fff;border-right-color:#ffffff26;border-bottom:3px solid #00a8e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #report table thead th{background:#1d3d6b}}:root[data-theme=dark] #report table thead th{background:#1d3d6b}
+#tabs button[aria-pressed=true],#report .top .up,#report #fp #sumbtn{background-image:linear-gradient(180deg,#ffffff2e,#0000)!important}
+#fp{border-top:3px solid var(--zc)}
+@media(max-width:850px){header h1{font-size:24px}header p{letter-spacing:1px}}
+/* shorter header and summary boxes */
+header,header:hover{padding:4px 20px 7px;min-height:58px}
+header h1{font-size:23px;line-height:1.2}header p{font-size:11px;line-height:17px;margin:0}
+#zn{font-size:11px;line-height:15px}
+header #by-line{gap:1px}#by-line b{font-size:11.5px}#by-line span{font-size:10px}header #by-line #prep{font-size:10px;line-height:1.3;padding:0 8px}header #by-line #prep b{font-size:11.5px}
+#sum .kpi,#sum .kpi:nth-child(n){display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 10px;border-top-width:2px;border-radius:7px;text-align:left}
+#sum .kpi b,#sum .kpi b.ok,#sum .kpi b.no{font-size:16px;line-height:24px;white-space:nowrap}
+#zn{display:inline-block;box-sizing:border-box;width:150px;padding-left:0;padding-right:0;text-align:center;white-space:nowrap}
+/* date and name: one right edge, easy to read */
+header #by-line{align-items:flex-end;text-align:right;gap:0;opacity:1}
+header #by-line .card{align-items:flex-end;padding:0;margin:0;line-height:1.25}
+header #by-line .card b{font-size:14px;font-weight:800;color:#fff}
+header #by-line .card span{font-size:12px;font-weight:700;color:#fff}
+header #by-line #prep{border:0;padding:0;margin:0;font-size:12px;font-weight:600;line-height:1.35;color:#cfe0ff}
+header #by-line #prep b{font-size:13.5px;font-weight:800;color:#ffd54a}
+@media(max-width:1000px){header #by-line,header #by-line .card{align-items:center;text-align:center}}
+/* separate boxes for each filter group, shadows on every button */
+#fp{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:8px!important}
+#fp .fg,#fp .acts{background:var(--card)!important;border:1px solid var(--line)!important;border-top:3px solid var(--zc)!important;border-radius:10px!important;box-shadow:0 4px 12px #0f172a26!important;padding:5px 12px!important;min-height:44px!important}
+#fp .acts{display:flex;align-items:center}
+body button,body #tabs button[aria-pressed],body .up,body #report .top .up,body #st,body #fp .chip span,body #fp .slot summary,body #fp input.d,body #fp select,body #fp #q,body #report #fp #clear,body #report #fp #sumbtn,body #report #fp #dl,body #tsum .seg button{box-shadow:0 3px 7px #0f172a40!important}
+body button:active,body .up:active,body #fp .chip:active span{box-shadow:0 1px 2px #0f172a40!important}
+body #report #sum .kpi{box-shadow:0 4px 12px #0f172a2e}
+#report #fp #clear,#report #fp #sumbtn{min-height:44px!important;height:44px!important;align-self:stretch}
+/* Filter by buttons in the summary box colours */
+#fb+span{--k:#1554b0}#fa+span{--k:#12853a}#fas+span{--k:#d96b0a}
+body #fp #fb:not(:checked)+span,body #fp #fa:not(:checked)+span,body #fp #fas:not(:checked)+span{border:1px solid color-mix(in srgb,var(--k) 40%,var(--card))!important;border-top:2px solid var(--k)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 20%,var(--card)),var(--card) 80%)!important;color:color-mix(in srgb,var(--k) 80%,var(--ink))}
+body #fp #fb:checked+span,body #fp #fa:checked+span,body #fp #fas:checked+span{background:var(--k)!important;border-color:var(--k)!important;color:#fff!important}
+/* a little more compact */
+header+#cal+main .top{gap:4px}
+#tabs{margin:0}#tabs button,#tabs button[aria-pressed=false]{padding:3px 12px}
+#report .top>.bar{margin:0;padding:3px 5px}
+#report .top .up{padding:3px 12px}
+#report details{margin:3px 0 0;line-height:1.3}
+body #fp{gap:6px!important;margin:6px 0!important}
+body #fp .fg,body #fp .acts{min-height:36px!important;padding:2px 10px!important;border-top-width:2px!important}
+body #report #fp #clear,body #report #fp #sumbtn{min-height:36px!important;height:36px!important;padding:0 14px!important}
+body #report #fp #dl{height:28px}
+body #report #sum{margin:0 0 6px!important;gap:6px!important}
+/* table header takes the colour of the selected zone tab */
+body #report table thead th{background:linear-gradient(180deg,color-mix(in srgb,var(--zc) 84%,#fff),var(--zc));color:#fff;border-right-color:#ffffff33;border-bottom:3px solid color-mix(in srgb,var(--zc) 60%,#000)}
+/* same weight for the three time slot buttons */
+body #fp .slot summary{font-family:'Segoe UI',system-ui,Arial,sans-serif!important;font-size:12.5px!important;font-weight:700!important}
+/* ===== softer colours ===== */
+body #sum .kpi:nth-child(1){--k:#4a6d9e}body #sum .kpi:nth-child(2){--k:#4a8264}body #sum .kpi:nth-child(3){--k:#b27d4c}body #sum .kpi:nth-child(4){--k:#76689c}body #sum .kpi:nth-child(5){--k:#9c627a}body #sum .kpi:nth-child(6){--k:#4b7f86}
+body #sum .kpi:nth-child(n){background:color-mix(in srgb,var(--k) 6%,var(--card));border-color:color-mix(in srgb,var(--k) 24%,var(--card));border-top-color:color-mix(in srgb,var(--k) 70%,var(--card))}
+#sum .meter{background:#d3a57a}#sum .meter i{background:#6a9c80}
+body #fb+span{--k:#4a6d9e}body #fa+span{--k:#4a8264}body #fas+span{--k:#a87444}
+body #report #fp #dl{background:#3d7a5a}
+body #report .top .up{background:#3a5c94!important;border-color:#3a5c94}
+body #report .top #savedbtn{background:var(--card)!important}
+body #report #fp #sumbtn{background:#2b426b!important}
+.side,body{--soft-ok:#3f7a58}
+#sum .kpi b.ok{color:color-mix(in srgb,#4a8264 85%,var(--ink))}
+body #report table thead th{background:color-mix(in srgb,var(--zc) 72%,#64748b);border-bottom:2px solid color-mix(in srgb,var(--zc) 80%,#000);padding:4px 4px!important;line-height:1.2}
+body #tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--z) 80%,#64748b)!important}
+body #fp .fg,body #fp .acts{border-top-color:color-mix(in srgb,var(--zc) 55%,var(--card))!important}
+/* Filter by buttons: slightly bolder and taller */
+body #fp #fb+span,body #fp #fa+span,body #fp #fas+span{font-weight:700!important;line-height:26px!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Wise Task Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label><button type="button" class="up" id="savedbtn">📂 Saved files</button></div></div>
@@ -735,7 +831,7 @@ $('slist').onclick=async e=>{const{open:o,del}=e.target.dataset;
 // load the newest saved data when the page opens
 const BOXES=['fb','fa','fas',...Object.keys(slots)];
 let ready=false;
-addEventListener('pagehide',()=>{if(!ready||!sessionStorage.getItem('zcr-login'))return;
+addEventListener('pagehide',()=>{if(!ready)return;
  try{sessionStorage.setItem('zcr-view',JSON.stringify({cur,zone,page,y:scrollY,backY,sum:!$('tsum').hidden,q:$('q').value,from:$('from').value,to:$('to').value,st:$('st').value,on:BOXES.filter(i=>$(i).checked)}))}catch(e){}});
 function restore(v){for(const k of ['q','from','to','st'])$(k).value=v[k];BOXES.forEach(i=>$(i).checked=v.on.includes(i));
  zone=v.zone;page=v.page;tabs();document.body.dispatchEvent(new Event('input',{bubbles:true}));
@@ -746,61 +842,7 @@ function restore(v){for(const k of ['q','from','to','st'])$(k).value=v[k];BOXES.
  if(id&&!data.length){await open(id);if(v&&data.length)restore(v)}ready=true}catch(e){say('Could not connect. '+e.message)}})();
 })();
 </script>
-<form id="login" autocomplete="off"><h2>Link3 Technologies Ltd</h2><p>Zone Wise Task Report</p>
-<input id="lid" placeholder="Office ID" aria-label="Office ID" autocomplete="username" autocapitalize="none" required>
-<input id="lpw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
-<button type="submit">Log in</button><div id="lmsg" role="alert"></div>
-<button type="button" id="ptoggle" aria-expanded="false">Reset password</button>
-<div id="pbox" hidden><p>Type your Office ID and current password above. Leave the password empty if none is set.</p>
-<input id="np1" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password">
-<input id="np2" type="password" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password">
-<button type="button" id="psave">Save password</button></div></form>
-<dialog id="udlg"><div class="uh"><b>User management</b><button type="button" id="uclose">Close</button></div>
-<form id="uform" autocomplete="off"><input id="uid" placeholder="Office ID" aria-label="New Office ID" autocapitalize="none" required><input id="upw" type="password" placeholder="Password" aria-label="New password" autocomplete="new-password" required><select id="urole" aria-label="User type"><option value="user">General user</option><option value="admin">Admin</option></select><button type="submit">Create user</button></form>
-<div id="umsg" role="status"></div><div id="ulist"></div></dialog>
-<script>
-// Login and user management (screen-level lock only)
-(()=>{const DB='https://xtrahourdatabase-default-rtdb.asia-southeast1.firebasedatabase.app/xtrahour',g=i=>document.getElementById(i);
-const ADMIN={open:true}; // no password until one is set
-const api=async(path,method='GET',body)=>{const r=await fetch(`${DB}/${path}.json`,{method,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error('Server error '+r.status);return r.json()};
-const hash=async(pw,salt)=>{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(salt),iterations:100000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-const record=async pw=>{const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');return {salt,hash:await hash(pw,salt)}};
-const valid=id=>/^[a-z0-9_-]{1,30}$/.test(id);
-const find=async id=>valid(id)?(await api('users/'+id))||(id==='admin'?ADMIN:null):null;
-const match=async(u,pw)=>u.open||await hash(pw,u.salt)===u.hash;
-const keep=v=>{try{v?sessionStorage.setItem('zcr-login',JSON.stringify(v)):sessionStorage.removeItem('zcr-login')}catch(e){}};
-const bar=document.querySelector('#fp .frow').appendChild(document.createElement('div'));bar.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-left:auto';
-const add=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='up';b.textContent=text;b.onclick=fn;bar.appendChild(b);return b};
-const manage=add('User management',()=>{g('umsg').textContent='';g('udlg').showModal();list()}),out=add('Log out',()=>{keep(null);try{sessionStorage.removeItem('zcr-view')}catch(e){}location.reload()});
-manage.hidden=true;
-out.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>';
-out.title='Log out';out.setAttribute('aria-label','Log out');out.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;background:#c62828';
-const isAdmin=(id,u)=>id==='admin'||u.role==='admin';
-const enter=(id,u)=>{manage.hidden=!isAdmin(id,u);document.documentElement.classList.remove('locked');g('lpw').value='';window.dispatchEvent(new Event('resize'))};
-g('login').onsubmit=async e=>{e.preventDefault();const id=g('lid').value.trim().toLowerCase(),m=g('lmsg');m.textContent='Checking…';
-try{const u=await find(id);if(u&&await match(u,g('lpw').value)){keep({id,hash:u.hash||''});m.textContent='';enter(id,u)}else m.textContent='Wrong Office ID or password'}catch(x){m.textContent='Could not connect. Check your internet and try again.'}};
-g('ptoggle').onclick=()=>{const b=g('pbox');b.hidden=!b.hidden;g('ptoggle').setAttribute('aria-expanded',!b.hidden);g('lmsg').textContent=''};
-g('psave').onclick=async()=>{const id=g('lid').value.trim().toLowerCase(),pw=g('np1').value,m=g('lmsg');
-if(pw!==g('np2').value){m.textContent='The two new passwords do not match';return}
-m.textContent='Saving…';
-try{const u=await find(id);if(!u||!await match(u,g('lpw').value)){m.textContent='Wrong Office ID or current password';return}
-await save(id,pw);g('lpw').value=g('np1').value=g('np2').value='';g('pbox').hidden=true;g('ptoggle').setAttribute('aria-expanded','false');m.textContent='Password saved. Log in with the new password.'}
-catch(x){m.textContent='Could not save. '+x.message}};
-g('pbox').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();g('psave').click()}};
-const say=t=>g('umsg').textContent=t;
-const save=async(id,pw,r)=>{if(pw.length<6)throw Error('Password needs at least 6 characters');const role=r||(await api('users/'+id))?.role||'user';await api('users/'+id,'PUT',{...await record(pw),role:id==='admin'?'admin':role})};
-async function list(){const box=g('ulist');box.textContent='Loading…';try{const all=(await api('users'))||{};box.textContent='';
-for(const id of [...new Set(['admin',...Object.keys(all).sort()])]){const row=document.createElement('div');row.className='ur';const n=document.createElement('b');n.textContent=id+(isAdmin(id,all[id]||{})?' (Admin)':' (General user)');const i=document.createElement('input');i.type='password';i.placeholder='New password';i.autocomplete='new-password';i.setAttribute('aria-label','New password for '+id);const b=document.createElement('button');b.type='button';b.textContent='Reset password';
-b.onclick=async()=>{try{await save(id,i.value);if(id==='admin')keep({id,hash:(await find(id)).hash});i.value='';say('Password reset for '+id)}catch(x){say(x.message)}};row.append(n,i,b);
-if(id!=='admin'){const d=document.createElement('button');d.type='button';d.className='del';d.textContent='Remove';let ask;
-d.onclick=async()=>{if(!ask){ask=true;d.textContent='Confirm remove';setTimeout(()=>{ask=false;d.textContent='Remove'},4000);return}
-try{const me=JSON.parse(sessionStorage.getItem('zcr-login'))?.id;if(id===me)throw Error('You cannot remove your own account');
-await api('users/'+id,'DELETE');await list();say('User '+id+' removed')}catch(x){say(x.message)}};row.append(d)}
-box.appendChild(row)}}catch(x){box.textContent='Could not load users. '+x.message}}
-g('uform').onsubmit=async e=>{e.preventDefault();const id=g('uid').value.trim().toLowerCase();try{if(!valid(id))throw Error('Office ID can use letters, numbers, - and _ only');if(await find(id))throw Error(id+' already exists. Use Reset password.');await save(id,g('upw').value,g('urole').value);g('uform').reset();say('User '+id+' created');list()}catch(x){say(x.message)}};
-g('uclose').onclick=()=>g('udlg').close();
-(async()=>{try{const v=JSON.parse(sessionStorage.getItem('zcr-login'));if(v){const u=await find(v.id);
- if(u&&(u.hash||'')===v.hash)enter(v.id,u);else{keep(null);document.documentElement.classList.add('locked')}}}catch(e){}})();
-})();
-</script>
+
+
+
 </body></html>
