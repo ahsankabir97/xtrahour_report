@@ -410,6 +410,21 @@ html{scrollbar-gutter:stable}
 #udlg[open]{width:min(680px,96vw)}#udlg .ur button.del{background:#c62828;border-color:#c62828;min-width:128px}.ur b{min-width:150px}
 #udlg select{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:0;padding-top:0;padding-bottom:0;line-height:1}
 #fp .frow>div>button.up{font-size:11.5px!important;padding-left:10px;padding-right:10px}#fp .slot summary{width:132px}#fp .slot[data-k=all] summary{width:98px}
+/* compact ticket details */
+#dlg{padding:0 10px 8px;width:min(1000px,96vw)}#dlg form{margin:0 -10px 6px;padding:4px 10px}#dlg form button{font-size:12px;padding:1px 10px}
+#det{gap:4px;line-height:1.2}#det .f{padding:3px 8px;border-left-width:3px;border-radius:6px}
+#det dt{font-size:10.5px}#det dd{font-size:12px;margin-top:0}
+/* All Day: deep green button text, light green box */
+.slot[data-k=all] summary{color:#0b5d1e}.slot[data-k=all].on summary{background:#0b5d1e;border-color:#0b5d1e;color:#fff}
+.slot>div.hrs{background:#e3f6e6;border-color:#a9d8b2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .slot[data-k=all]:not(.on) summary{color:#6ee787}:root:not([data-theme=light]) .slot>div.hrs{background:#14301f;border-color:#2f5c3d}}
+:root[data-theme=dark] .slot[data-k=all]:not(.on) summary{color:#6ee787}:root[data-theme=dark] .slot>div.hrs{background:#14301f;border-color:#2f5c3d}
+/* All Day box: light green, selected hours deep green */
+.slot>div.hrs{background:#d5f0da!important}
+#fp .hrs .chip input:not(:checked)+span,#fp .hrs>button{background:#eefaf0!important;border:1px solid #a9d8b2!important}
+#fp .hrs .chip input:checked+span{background:#0b5d1e!important;border-color:#0b5d1e!important;color:#fff!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .slot>div.hrs{background:#14301f!important}:root:not([data-theme=light]) #fp .hrs .chip input:not(:checked)+span,:root:not([data-theme=light]) #fp .hrs>button{background:#1d4029!important}}
+:root[data-theme=dark] .slot>div.hrs{background:#14301f!important}:root[data-theme=dark] #fp .hrs .chip input:not(:checked)+span,:root[data-theme=dark] #fp .hrs>button{background:#1d4029!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Wise Task Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label><button type="button" class="up" id="savedbtn">📂 Saved files</button></div></div>
@@ -575,7 +590,7 @@ $('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 function show(e){const tr=e.target.closest('tr[data-i]');if(!tr)return;const long=([k,v])=>String(v??'').length>60||/problem|summary|cause|action|status/i.test(k),raw=view[tr.dataset.i].all;
  // hide who opened the ticket and repeated information
  const key=k=>String(k).replace(/[^a-z]/gi,'').toLowerCase(),solved=raw.find(([k])=>key(k)=='solveddate')?.[1];
- const all=raw.filter(([k,v])=>{const n=key(k);return!(/^(ticket)?open/.test(n)||n=='initiatedate'||n=='closedate'&&String(v)==String(solved))}).map(([k,v])=>key(k)=='area'?[k,[...new Set(String(v??'').split(',').map(x=>x.trim()).filter(Boolean))].join(', ')]:[k,v]);
+ const all=raw.filter(([k,v])=>{const n=key(k);return!(n=='engineername'||n=='commissionrate'||/^(ticket)?open/.test(n)||n=='initiatedate'||n=='closedate'&&String(v)==String(solved))}).map(([k,v])=>key(k)=='area'?[k,[...new Set(String(v??'').split(',').map(x=>x.trim()).filter(Boolean))].join(', ')]:[k,v]);
  $('det').innerHTML=[...all.filter(f=>!long(f)),...all.filter(long)].map(f=>`<div class="f ${long(f)?'w':''}"><dt>${esc(f[0])}</dt><dd>${esc(f[1])||'-'}</dd></div>`).join('');
  const d=$('dlg');d.showModal();let size=13;d.style.fontSize=size+'px';while(d.scrollHeight>d.clientHeight&&size>9){size-=.5;d.style.fontSize=size+'px'}d.scrollTop=0}
 document.querySelector('tbody').onclick=e=>{const td=e.target.closest('tr[data-i] td');if(td&&td.cellIndex==3)copy(String(view[td.parentNode.dataset.i].ref),td);else show(e)};document.querySelector('tbody').onkeydown=e=>{if(e.key=='Enter')show(e)};
