@@ -387,7 +387,7 @@ button.up[hidden]{display:none!important}
 .slot[open]{z-index:60}.slot>div{z-index:60}.fg:has(.slot[open]){position:relative;z-index:60}
 .slot>div.hrs{display:grid;grid-template-columns:repeat(2,max-content);left:auto;right:0;max-height:70vh;overflow-y:auto}.hrs .chip span{width:100%;box-sizing:border-box;text-align:center}.hrs>button{cursor:pointer;font-size:12px;font-weight:800;padding:4px;border-radius:8px}@media(max-width:700px){.slot>div.hrs{grid-template-columns:repeat(2,max-content);max-height:60vh;overflow-y:auto}}
 .hrs{user-select:none;-webkit-user-select:none}
-@media(min-width:1001px){.slot>div.hrs{left:calc(100% + 6px);right:auto;top:0}}.slot>div.hrs{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.slot>div.hrs{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .slot>div.hrs{gap:5px}#fp .hrs .chip span{padding:0 6px!important}
 #udlg[open]{width:min(580px,96vw);padding:0;border:0;border-radius:16px;box-shadow:0 24px 60px #0007}
 #udlg .uh{position:sticky;top:0;z-index:1;padding:14px 18px;background:linear-gradient(100deg,#081f45,#14468f);color:#fff;font-size:17px}
@@ -402,6 +402,13 @@ button.up[hidden]{display:none!important}
 #det{gap:8px}#det .f{padding:8px 12px;border:1px solid #8fb0e0;border-left:4px solid #1554b0;border-radius:8px}
 #det dt{font-size:13px}#det dd{font-size:16px;font-weight:700;margin-top:3px}
 @media(max-width:500px){#det{grid-template-columns:1fr}}
+/* nothing moves on hover, click or selection */
+html{scrollbar-gutter:stable}
+*:hover,*:active{transform:none!important;translate:none!important}
+.slot summary{box-sizing:border-box;width:142px;padding-left:4px;padding-right:4px;text-align:center;white-space:nowrap;overflow:hidden}.slot[data-k=all] summary{width:104px}
+#udlg[open]{width:min(680px,96vw)}#udlg .ur button.del{background:#c62828;border-color:#c62828;min-width:128px}.ur b{min-width:150px}
+#udlg select{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:0;padding-top:0;padding-bottom:0;line-height:1}
+#fp .frow>div>button.up{font-size:11.5px!important;padding-left:10px;padding-right:10px}#fp .slot summary{width:132px}#fp .slot[data-k=all] summary{width:98px}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Wise Task Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label><button type="button" class="up" id="savedbtn">📂 Saved files</button></div></div>
@@ -653,15 +660,20 @@ tabs();
 </script><script>
 (()=>{const all=[...document.querySelectorAll('.slot')];
 let last=0;
-// keep the box inside the screen
-const fit=()=>{const b=document.querySelector('.hrs');if(!b.parentNode.open)return;b.style.marginLeft='';const o=b.getBoundingClientRect().right-document.documentElement.clientWidth+8;if(o>0)b.style.marginLeft=-o+'px'};
-document.querySelector('.hrs').parentNode.addEventListener('toggle',fit);addEventListener('resize',fit);
+// keep the box right below the All Day button and inside the screen
+const fit=()=>{const b=document.querySelector('.hrs'),d=b.parentNode;if(!d.open)return;
+ Object.assign(b.style,{left:'0px',top:'0px',right:'auto',maxHeight:''});
+ const s=d.querySelector('summary').getBoundingClientRect(),view=document.documentElement.clientWidth;
+ b.style.maxHeight=Math.max(160,innerHeight-s.bottom-14)+'px';
+ const r=b.getBoundingClientRect(),x=Math.max(8,Math.min(s.left+(s.width-r.width)/2,view-r.width-8));
+ b.style.left=x-r.left+'px';b.style.top=s.bottom+6-r.top+'px'};
+document.querySelector('.hrs').parentNode.addEventListener('toggle',fit);addEventListener('resize',fit);document.querySelector('.hrs').addEventListener('input',()=>setTimeout(fit));
 document.querySelector('.hrs').addEventListener('click',e=>{const box=e.currentTarget,b=[...box.querySelectorAll('input')];
  const fire=()=>b[0].dispatchEvent(new Event('input',{bubbles:true}));
  if(e.target.dataset.all!==undefined){b.forEach(x=>x.checked=!!e.target.dataset.all);fire();return}
  const l=e.target.closest('label');if(!l)return;const x=l.querySelector('input'),i=b.indexOf(x);
  if(e.shiftKey){e.preventDefault();const on=!x.checked;setTimeout(()=>{b.slice(Math.min(i,last),Math.max(i,last)+1).forEach(c=>c.checked=on);last=i;fire()})}else last=i});
-const sync=()=>all.forEach(d=>{const c=[...d.querySelectorAll('input:checked')];d.classList.toggle('on',!!c.length);d.querySelector('summary').textContent=(d.dataset.k=='all'&&c.length>1?'All Day ('+c.length+')':c.map(i=>i.nextElementSibling.textContent).join(', '))||({am:'Morning Time',pm:'Night Time',all:'All Day'})[d.dataset.k]});
+const sync=()=>all.forEach(d=>{const c=[...d.querySelectorAll('input:checked')];d.classList.toggle('on',!!c.length);d.querySelector('summary').textContent=(d.dataset.k=='all'&&c.length?'All Day ('+c.length+')':c.map(i=>i.nextElementSibling.textContent).join(', '))||({am:'Morning Time',pm:'Night Time',all:'All Day'})[d.dataset.k]});
 document.addEventListener('input',e=>{const d=e.target.closest('.slot');if(d&&d.dataset.k!='all')d.open=false;sync()});
 document.addEventListener('click',e=>{all.forEach(d=>{if(!d.contains(e.target))d.open=false});setTimeout(sync)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')all.forEach(d=>d.open=false)});sync()})();
@@ -753,7 +765,12 @@ const say=t=>g('umsg').textContent=t;
 const save=async(id,pw,r)=>{if(pw.length<6)throw Error('Password needs at least 6 characters');const role=r||(await api('users/'+id))?.role||'user';await api('users/'+id,'PUT',{...await record(pw),role:id==='admin'?'admin':role})};
 async function list(){const box=g('ulist');box.textContent='Loading…';try{const all=(await api('users'))||{};box.textContent='';
 for(const id of [...new Set(['admin',...Object.keys(all).sort()])]){const row=document.createElement('div');row.className='ur';const n=document.createElement('b');n.textContent=id+(isAdmin(id,all[id]||{})?' (Admin)':' (General user)');const i=document.createElement('input');i.type='password';i.placeholder='New password';i.autocomplete='new-password';i.setAttribute('aria-label','New password for '+id);const b=document.createElement('button');b.type='button';b.textContent='Reset password';
-b.onclick=async()=>{try{await save(id,i.value);if(id==='admin')keep({id,hash:(await find(id)).hash});i.value='';say('Password reset for '+id)}catch(x){say(x.message)}};row.append(n,i,b);box.appendChild(row)}}catch(x){box.textContent='Could not load users. '+x.message}}
+b.onclick=async()=>{try{await save(id,i.value);if(id==='admin')keep({id,hash:(await find(id)).hash});i.value='';say('Password reset for '+id)}catch(x){say(x.message)}};row.append(n,i,b);
+if(id!=='admin'){const d=document.createElement('button');d.type='button';d.className='del';d.textContent='Remove';let ask;
+d.onclick=async()=>{if(!ask){ask=true;d.textContent='Confirm remove';setTimeout(()=>{ask=false;d.textContent='Remove'},4000);return}
+try{const me=JSON.parse(sessionStorage.getItem('zcr-login'))?.id;if(id===me)throw Error('You cannot remove your own account');
+await api('users/'+id,'DELETE');await list();say('User '+id+' removed')}catch(x){say(x.message)}};row.append(d)}
+box.appendChild(row)}}catch(x){box.textContent='Could not load users. '+x.message}}
 g('uform').onsubmit=async e=>{e.preventDefault();const id=g('uid').value.trim().toLowerCase();try{if(!valid(id))throw Error('Office ID can use letters, numbers, - and _ only');if(await find(id))throw Error(id+' already exists. Use Reset password.');await save(id,g('upw').value,g('urole').value);g('uform').reset();say('User '+id+' created');list()}catch(x){say(x.message)}};
 g('uclose').onclick=()=>g('udlg').close();
 (async()=>{try{const v=JSON.parse(sessionStorage.getItem('zcr-login'));if(v){const u=await find(v.id);if(u&&(u.hash||'')===v.hash)enter(v.id,u)}}catch(e){}})();
