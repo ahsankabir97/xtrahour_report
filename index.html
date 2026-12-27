@@ -334,9 +334,17 @@ button:active,.chip:active span{transform:scale(.97)!important;transition-durati
 #offices,#offices label,#offices span,details:has(#offices)>summary{color:#000!important;font-family:'Segoe UI',system-ui,Arial,sans-serif;font-weight:600;opacity:1!important}
 :root[data-theme=dark] :is(#offices,#offices label,#offices span,details:has(#offices)>summary){color:#fff!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#offices,#offices label,#offices span,details:has(#offices)>summary){color:#fff!important}}
+#report .top #savedbtn{background:#d84315!important;color:#fff!important;border:0;cursor:pointer;font-family:inherit;font-weight:800;line-height:1.4}
+#sdlg{width:min(560px,94vw);max-height:80vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:14px}
+#sdlg form{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sq{box-sizing:border-box;width:100%;margin:10px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.sv{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sv>div{flex:1;min-width:0;overflow-wrap:anywhere}.sv small{display:block;color:var(--mute)}
+.sv button{padding:6px 14px;border-radius:8px;border:1px solid var(--line);font-weight:700;cursor:pointer}
+.sv [data-open]{background:#1554b0;color:#fff}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Complaint Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
-<main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status">No file uploaded</span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label></div></div>
+<main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><label class="up">Upload Troubleshoot File<input type="file" id="file" accept=".xls,.xlsx,.csv" multiple></label><label class="up">Upload PON down file<input type="file" id="olt" accept=".xls,.xlsx,.csv" multiple></label><button type="button" class="up" id="savedbtn">📂 Saved files</button></div></div>
 <details><summary>Offices included in this tab</summary><div class="bar" id="offices"></div></details>
 <div id="fp">
 <div class="frow">
@@ -356,6 +364,7 @@ button:active,.chip:active span{transform:scale(.97)!important;transition-durati
 <div class="bar"><button id="prev">Previous</button><span id="pg" class="m"></span><button id="next">Next</button></div>
 </main>
 <section id="tsum" hidden><div class="shd"><button type="button" id="back">← Back to report</button><h2 id="stitle">Date &amp; time wise summary</h2></div><div id="tbody_sum"></div></section>
+<dialog id="sdlg"><form method="dialog"><b>Saved files</b><button>Close</button></form><input type="search" id="sq" placeholder="🔍 Search by file name or date" aria-label="Search saved files"><div id="slist"></div></dialog>
 <dialog id="dlg"><form method="dialog"><button>Close</button></form><dl id="det"></dl></dialog>
 <dialog id="ldlg"><form method="dialog"><b id="lt"></b><button>Close</button></form><p class="m">Click a ticket number to copy it.</p><div id="ll"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -384,7 +393,7 @@ async function read(f){const buf=await f.arrayBuffer(),start=new TextDecoder().d
   const h=rows[0].map(x=>String(x).trim().toLowerCase()),need=['ref no','support office','ticket generate time'].filter(n=>!h.includes(n));
   if(need.length)throw Error('Missing columns: '+need.join(', '));
   return rows.slice(1).map(r=>{const g=n=>r[h.indexOf(n)]??'';const a=time(g('ticket generate time')),b=time(g('closedate')||g('solved date'));
-   return{a,b,as:time(g('engineer assign time')),asRaw:String(g('engineer assign time')).trim(),office:String(g('support office')).trim(),area:String(g('area')).split(',')[0].trim(),ref:g('ref no'),code:g('customer id'),name:g('subscriber name'),status:g('support type'),eng:g('close by name'),note:g('current status')||g('action taken'),get all(){return rows[0].map((k,i)=>[k,r[i] instanceof Date?full(r[i]):r[i]])}}}).filter(x=>x.ref);
+   return{a,b,as:time(g('engineer assign time')),asRaw:String(g('engineer assign time')).trim(),office:String(g('support office')).trim(),area:String(g('area')).split(',')[0].trim(),ref:String(g('ref no')).trim(),code:g('customer id'),name:g('subscriber name'),status:g('support type'),eng:g('close by name'),note:g('current status')||g('action taken'),get all(){return rows[0].map((k,i)=>[k,r[i] instanceof Date?full(r[i]):r[i]])}}}).filter(x=>x.ref);
   }
 let loaded=[];
 function oltRows(rows,h){const need=['down date time','restoration date time','total down time'].filter(n=>!h.includes(n));
@@ -408,10 +417,12 @@ async function load(e,add){const files=[...e.target.files];e.target.value='';if(
   const rows=add?fresh.concat(data):fresh.concat(data.filter(x=>x.olt));
   const first=new Map;for(const x of rows)if(x.as&&(!first.has(x.ref)||x.as<first.get(x.ref)))first.set(x.ref,x.as);
   for(const x of rows)if(!x.as&&!x.asRaw&&first.has(x.ref))x.as=first.get(x.ref);
+  // same ticket in several files: the row with the latest solved time comes first, so it is the one kept
+  rows.sort((x,y)=>(y.b||0)-(x.b||0));
   const old=new Set(offices);data=rows;loaded=[...new Set([...loaded,...files.map(f=>f.name)])];
   setOffices();offices=[...new Set(data.filter(x=>!x.olt).map(x=>x.office))].sort();
   for(const z in zones){const fresh=offices.filter(o=>!old.has(o)&&zones[z].test(o));pick[z]=new Set([...(pick[z]||[]),...fresh])}
-  if(!add){reset();zone='All'}page=0;$('msg').textContent=`${loaded.length} file${loaded.length>1?'s':''}: ${data.length} rows`;$('msg').title=loaded.join(', ');tabs()
+  if(!add){reset();zone='All'}page=0;$('msg').textContent='';$('msg').title='';tabs()
  }catch(err){$('msg').textContent='Could not read the file. '+err.message;$('msg').title=err.message}}
 $('file').onchange=e=>load(e,false);$('olt').onchange=e=>load(e,true);
 function down(x){if(x.olt)return x.dt;if(!x.a||!x.b||x.b<x.a)return'';const s=Math.round((x.b-x.a)/1000);return`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
@@ -571,5 +582,46 @@ const sync=()=>all.forEach(d=>{const c=d.querySelector('input:checked');d.classL
 document.addEventListener('input',e=>{const d=e.target.closest('.slot');if(d)d.open=false;sync()});
 document.addEventListener('click',e=>{all.forEach(d=>{if(!d.contains(e.target))d.open=false});setTimeout(sync)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')all.forEach(d=>d.open=false)});sync()})();
+</script>
+<script>
+// Firebase Realtime Database (REST): save and load uploaded data
+(()=>{const DB='https://xtrahourdatabase-default-rtdb.asia-southeast1.firebasedatabase.app/xtrahour';
+let cur='',list={},queue=Promise.resolve();
+const say=t=>{$('msg').textContent=t;$('msg').title=t};
+async function api(path,method='GET',body){const r=await fetch(`${DB}/${path}.json`,{method,body:body===undefined?undefined:JSON.stringify(body)});
+ if(!r.ok)throw Error(r.status==401||r.status==403?'Firebase permission denied (check the database Rules)':'Firebase error '+r.status);return r.json()}
+async function pack(o){const buf=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+ let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode(...buf.subarray(i,i+32768));return btoa(s).match(/.{1,5000000}/g)}
+async function unpack(parts){const bin=atob(parts.join('')),buf=Uint8Array.from(bin,c=>c.charCodeAt(0));
+ return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
+const picks=()=>Object.fromEntries(Object.entries(pick).map(([z,v])=>[z,[...v]]));
+function options(){const q=$('sq').value.trim().toLowerCase();
+ const h=Object.keys(list).sort().reverse().map(id=>{const m=list[id],t=full(new Date(m.time));if(q&&!(t+' '+m.files).toLowerCase().includes(q))return'';
+  return`<div class="sv"><div><b>${esc(m.files)}</b><small>${esc(t)} · ${esc(m.rows)} rows${id==cur?' · currently open':''}</small></div><button type="button" data-open="${esc(id)}">Open</button><button type="button" data-del="${esc(id)}">Delete</button></div>`}).join('');
+ $('slist').innerHTML=h||'<p>No saved files.</p>'}
+function save(add){const id=add&&cur?cur:String(Date.now()),rows=data.map(x=>({...x,all:x.all})),meta={time:Date.now(),files:loaded.join(', '),rows:rows.length,pick:picks()};cur=id;
+ queue=queue.then(async()=>{say('Saving to Firebase…');
+  await api('data/'+id,'PUT',await pack({rows,loaded:meta.files?[...loaded]:[]}));
+  await api('sessions/'+id,'PUT',meta);list[id]=meta;options();say('')}).catch(e=>say('Save failed. '+e.message))}
+async function open(id){if(!list[id])return;say('Loading saved data…');
+ try{const parts=await api('data/'+id);if(!parts)throw Error('Data not found');const o=await unpack(parts);
+  data=o.rows.map(x=>({...x,a:x.a&&new Date(x.a),b:x.b&&new Date(x.b),as:x.as&&new Date(x.as)}));
+  loaded=o.loaded;offices=[...new Set(data.filter(x=>!x.olt).map(x=>x.office))].sort();
+  pick={};for(const z in zones)pick[z]=new Set(list[id].pick?.[z]||[]);
+  cur=id;reset();zone='All';tabs();options();say('')
+ }catch(e){say('Load failed. '+e.message)}}
+for(const [input,add] of [['file',false],['olt',true]])$(input).onchange=async e=>{const before=data;await load(e,add);if(data!==before)save(add)};
+$('offices').addEventListener('change',()=>{if(!cur)return;const id=cur,p=picks();queue=queue.then(async()=>{await api(`sessions/${id}/pick`,'PUT',p);if(list[id])list[id].pick=p}).catch(e=>say('Save failed. '+e.message))});
+// refresh the list from Firebase each time it opens
+$('savedbtn').onclick=async()=>{$('sq').value='';options();$('sdlg').showModal();
+ try{await queue;list=await api('sessions')||{};options()}catch(e){$('slist').textContent='Could not load the list. '+e.message}};
+$('sq').oninput=options;
+$('slist').onclick=async e=>{const{open:o,del}=e.target.dataset;
+ if(o){$('sdlg').close();await open(o)}
+ if(del&&confirm('Delete this file? It will be removed for everyone.')){
+  try{await api('sessions/'+del,'DELETE');await api('data/'+del,'DELETE');delete list[del];if(cur==del)cur='';options();say('')}catch(err){say('Delete failed. '+err.message)}}};
+// load the newest saved data when the page opens
+(async()=>{try{list=await api('sessions')||{};options();const last=Object.keys(list).sort().pop();if(last&&!data.length)await open(last)}catch(e){say('Could not connect to Firebase. '+e.message)}})();
+})();
 </script>
 </body></html>
