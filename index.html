@@ -686,6 +686,14 @@ html body #report #fp .slot summary{height:29px!important;box-sizing:border-box;
 html body #report #fp .chip span,html body #report #fp .slot summary{font-family:"Segoe UI",system-ui,Arial,sans-serif!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.2px!important;text-shadow:none!important;-webkit-text-stroke:0!important}
 /* small gap between filter row and summary cards */
 html body #report #sum{margin-top:6px!important}
+
+/* Filter button select korle oi column puro button er color e highlight hobe */
+html body:has(#fa:checked) #report table thead th:nth-child(7){background:#4a8264!important;border-color:#4a8264!important;color:#fff!important}
+html body:has(#fa:checked) #report table tbody td:nth-child(7){background:color-mix(in srgb,#4a8264 24%,var(--card))!important;border-left:1px solid #4a8264!important;border-right:1px solid #4a8264!important}
+html body:has(#fas:checked) #report table thead th:nth-child(8){background:#a87444!important;border-color:#a87444!important;color:#fff!important}
+html body:has(#fas:checked) #report table tbody td:nth-child(8){background:color-mix(in srgb,#a87444 24%,var(--card))!important;border-left:1px solid #a87444!important;border-right:1px solid #a87444!important}
+html body:has(#fb:checked) #report table thead th:nth-child(9){background:#4a6d9e!important;border-color:#4a6d9e!important;color:#fff!important}
+html body:has(#fb:checked) #report table tbody td:nth-child(9){background:color-mix(in srgb,#4a6d9e 24%,var(--card))!important;border-left:1px solid #4a6d9e!important;border-right:1px solid #4a6d9e!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Wise Task Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><button type="button" class="up" id="upbtn">⬆ Upload</button><button type="button" class="up" id="savedbtn" aria-label="Saved files" title="Saved files">📂</button></div></div>
