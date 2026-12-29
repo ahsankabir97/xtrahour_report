@@ -733,6 +733,10 @@ html body #report #fp #sumbtn+.acts{margin-left:0!important}
 html body #report #fp #dl{background:#3d7a5a!important;color:#fff!important;border:1px solid #2f6448!important;border-radius:7px;font-family:Exo,system-ui,sans-serif;font-weight:800;font-size:12px;line-height:1.4;height:30px;padding:0 14px;margin:0 0 0 auto;align-self:center;order:0;cursor:pointer;box-shadow:0 3px 7px #0f172a40!important}
 html body #report #fp .acts{justify-content:flex-end}
 html body #report #fp .acts #q{margin-left:auto;text-align:left}
+/* tighter gap between the two filter rows */
+html body #report #fp{row-gap:3px!important}
+html body #report #fp .frow:first-child::after{margin-top:-3px!important;padding:0!important}
+html body #report #fp .fg,html body #report #fp .acts,html body #report #fp #clear{margin-top:0!important;margin-bottom:0!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Wise Task Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><button type="button" class="up" id="upbtn">⬆ Upload</button><button type="button" class="up" id="savedbtn" aria-label="Saved files" title="Saved files">📂</button></div></div>
