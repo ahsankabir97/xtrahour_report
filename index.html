@@ -694,6 +694,21 @@ html body:has(#fas:checked) #report table thead th:nth-child(8){background:#a874
 html body:has(#fas:checked) #report table tbody td:nth-child(8){background:color-mix(in srgb,#a87444 24%,var(--card))!important;border-left:1px solid #a87444!important;border-right:1px solid #a87444!important}
 html body:has(#fb:checked) #report table thead th:nth-child(9){background:#4a6d9e!important;border-color:#4a6d9e!important;color:#fff!important}
 html body:has(#fb:checked) #report table tbody td:nth-child(9){background:color-mix(in srgb,#4a6d9e 24%,var(--card))!important;border-left:1px solid #4a6d9e!important;border-right:1px solid #4a6d9e!important}
+/* compact time slot buttons */
+html body #report #fp .slot summary,html body #report #fp .slot[data-k=all] summary{height:27px!important;width:auto!important;padding:0 9px!important;border-radius:7px!important}
+/* date column used by the active filter: soft column tint, orange date pill */
+html body:has(#fa:checked) #report table tbody td:nth-child(7){--f:#4a8264}
+html body:has(#fas:checked) #report table tbody td:nth-child(8){--f:#a87444}
+html body:has(#fb:checked) #report table tbody td:nth-child(9){--f:#4a6d9e}
+html body:has(#fa:checked) #report table tbody td:nth-child(7),html body:has(#fas:checked) #report table tbody td:nth-child(8),html body:has(#fb:checked) #report table tbody td:nth-child(9){background:color-mix(in srgb,var(--f) 7%,var(--card))!important;border-left:1px solid color-mix(in srgb,var(--f) 45%,var(--card))!important;border-right:1px solid color-mix(in srgb,var(--f) 45%,var(--card))!important}
+html body #report table tbody td.fdt span{display:inline-block!important;background:#fff1e2!important;border:1px solid #f6b877;border-radius:999px;padding:2px 8px!important;color:#b34f00!important;font-weight:700!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body #report table tbody td.fdt span{background:#3a2713!important;border-color:#8a5a28;color:#ffb061!important}}
+:root[data-theme=dark] body #report table tbody td.fdt span{background:#3a2713!important;border-color:#8a5a28;color:#ffb061!important}
+/* compact SLA column, wider Engr Name */
+@media(min-width:851px){html body #report table thead th:nth-child(12){width:3.5%!important}html body #report table thead th:nth-child(14){width:8.5%!important}
+html body #report table tbody td:nth-child(14) span{display:block!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;min-width:82px!important}
+html body #report table tbody td:nth-child(5) span{display:block!important;min-width:88px!important}}
+html body #report table tbody td:nth-child(3) span{font-weight:700!important}
 </style></head><body>
 <header><h1>Link3 Technologies Ltd</h1><p>Zone Wise Task Report <b id="zn"></b></p><div id="by-line"><div class="card"><b id="day"></b><span id="today"></span></div><div id="prep">Prepared by <b>Ahsanul Kabir</b></div></div></header><div id="cal" hidden></div>
 <main id="report"><div class="top"><div class="bar" id="tabs"></div><div class="bar"><span id="msg" class="m" role="status"></span><button type="button" class="up" id="upbtn">⬆ Upload</button><button type="button" class="up" id="savedbtn" aria-label="Saved files" title="Saved files">📂</button></div></div>
@@ -867,8 +882,9 @@ function draw(){const zc={All:'#0d2f63',Motijheel:'#1554b0',Naraynganj:'#00707a'
  const met=view.filter(x=>sla(x)=='SLA Meet').length,miss=view.filter(x=>sla(x)=='SLA Not Meet').length,pct=met+miss?(met*100/(met+miss)).toFixed(1):'0';
  const card=(l,v,c='')=>`<div class="kpi">${l}<b class="${c}">${v}</b></div>`;
  $('sum').innerHTML=card((zone=='All'?'All Zone':zone)+' ticket',view.length)+card('SLA Meet',met,'ok')+card('SLA Not Meet',miss,'no')+card('SLA achievement',pct+'%')+card('Average down time',avg+' hrs')+card('Physical / Phone',n('Physical Support')+' / '+n('Phone Support'))+(met+miss?`<div class="meter" role="img" aria-label="SLA ${pct}%"><i style="width:${pct}%"></i></div>`:'');
- document.querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
- document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).slice(0,cols.length).map((v,j)=>`<td title="${esc(v)}" data-l="${cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':j==5&&x.olt?'pon':j==4&&x.inc?'bts':''}"><span>${esc(String(v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="14">${data.length?'No tickets match these filters.':'Upload a file to see the report.'}</td></tr>`;
+ document.querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${c=='SLA'?'SLA Meet':c}</th>`).join('')+'</tr>';
+ const hc=hit||['fb','fa','fas'].some(i=>$(i).checked)?keys.map(k=>[{a:6,as:7,b:8}[k],k]):[];
+ document.querySelector('tbody').innerHTML=view.slice(page*100,page*100+100).map((x,i)=>`<tr tabindex="0" data-i="${page*100+i}">`+row(x).slice(0,cols.length).map((v,j)=>`<td title="${esc(v)}" data-l="${j==11?'SLA Meet':cols[j]}" class="${v=='SLA Meet'?'ok':v=='SLA Not Meet'?'no':j==5&&x.olt?'pon':j==4&&x.inc?'bts':''}${hc.some(([c,k])=>c==j&&inHit(x,k,hit))?' fdt':''}"><span>${esc(String(v=='SLA Meet'?'Yes':v=='SLA Not Meet'?'No':v??'').replace(/(\d+:\d\d):\d\d (?=[AP]M)/,'$1 '))}</span></td>`).join('')+'</tr>').join('')||`<tr><td colspan="14">${data.length?'No tickets match these filters.':'Upload a file to see the report.'}</td></tr>`;
  $('pg').textContent=`Page ${page+1} / ${pages}`;summary()}
 // zone tab click: cards and rows rise from below, one after another
 function riseUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
